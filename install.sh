@@ -16,6 +16,42 @@ python_existente() {
   printf '%s' "${achados:-nenhum encontrado}"
 }
 
+# Pacote oficial do uv, em versão fixa: baixado como arquivo e conferido antes de extrair.
+instalar_uv() {
+  local destino="$1" versao="0.13.12" alvo esperado calculado
+  case "$(uname -s)-$(uname -m)" in
+    Darwin-arm64) alvo="aarch64-apple-darwin"; esperado="d905e1a64548255c3ed1235fc933e5f7d0d5b7351d2b458c715d47577fe1412c" ;;
+    Darwin-x86_64) alvo="x86_64-apple-darwin"; esperado="ed4e96c5b2c69dc1d3f0866ad5e3b659eeb6bd3e0f2dcf60b7c7d8fa39e77e72" ;;
+    *) echo "ERRO: sistema não suportado: $(uname -s) $(uname -m)."; return 1 ;;
+  esac
+  if [ -n "${MAPABR_UV_PACOTE:-}" ]; then cp "$MAPABR_UV_PACOTE" "$TMP_MAPABR/uv.tar.gz"
+  else
+    curl -LsSf -o "$TMP_MAPABR/uv.tar.gz" \
+      "https://github.com/astral-sh/uv/releases/download/$versao/uv-$alvo.tar.gz"
+  fi
+  if command -v shasum >/dev/null; then calculado="$(shasum -a 256 "$TMP_MAPABR/uv.tar.gz")"
+  else calculado="$(sha256sum "$TMP_MAPABR/uv.tar.gz")"; fi
+  if [ "${calculado%% *}" != "$esperado" ]; then
+    echo "ERRO: o pacote do uv não confere com o esperado. Nada foi executado."
+    return 1
+  fi
+  tar -xzf "$TMP_MAPABR/uv.tar.gz" -C "$TMP_MAPABR"
+  mkdir -p "$destino"
+  cp "$TMP_MAPABR/uv-$alvo/uv" "$destino/uv"
+  chmod +x "$destino/uv"
+}
+
+# Sempre apaga os temporários; numa primeira instalação que falhe, apaga também o que ela criou.
+ao_sair() {
+  local codigo=$?
+  rm -rf "${TMP_MAPABR:-}"
+  if [ "$codigo" -ne 0 ]; then
+    local item
+    for item in ${CRIADOS_MAPABR:-}; do rm -rf "${RAIZ_MAPABR:?}/$item"; done
+    echo "ERRO: a instalação parou. Confira a internet e as mensagens acima e tente de novo."
+  fi
+}
+
 limpar() {
   find "$1" -mindepth 1 -maxdepth 1 ! -name .venv -exec rm -rf {} +
 }
@@ -23,10 +59,16 @@ limpar() {
 main() {
   local repo="bpo-andre/mapabr"
   local raiz="${MAPABR_DIR:-$HOME/mapabr-app}"
-  local app="$raiz/app" tmp novo
-  tmp="$(mktemp -d)"
+  local app="$raiz/app" tmp novo item
+  TMP_MAPABR="$(mktemp -d "${TMPDIR:-/tmp}/mapabr.XXXXXXXX")"
+  tmp="$TMP_MAPABR"
+  RAIZ_MAPABR="$raiz"
+  CRIADOS_MAPABR=""
+  if [ ! -f "$app/.instalado" ]; then
+    for item in app uv python cache; do [ -e "$raiz/$item" ] || CRIADOS_MAPABR="$CRIADOS_MAPABR $item"; done
+  fi
+  trap ao_sair EXIT
   mkdir -p "$raiz"
-  trap 'echo "ERRO: a instalação parou. Confira a internet e as mensagens acima e tente de novo."' ERR
 
   touch "$raiz/.mapabr"
 
@@ -46,9 +88,7 @@ main() {
 
   echo "1 de 4: verificando o uv..."
   export PATH="$raiz/uv:$PATH"
-  if [ ! -x "$raiz/uv/uv" ] && [ ! -x "$raiz/uv/uv.exe" ]; then
-    curl -LsSf https://astral.sh/uv/0.13.12/install.sh | env UV_UNMANAGED_INSTALL="$raiz/uv" sh
-  fi
+  if [ ! -x "$raiz/uv/uv" ]; then instalar_uv "$raiz/uv"; fi
 
   echo "2 de 4: baixando o programa..."
   if [ -n "${MAPABR_ZIP:-}" ]; then cp "$MAPABR_ZIP" "$tmp/mapabr.zip"
@@ -79,6 +119,10 @@ main() {
   curl -fsS -m 5 -H "Accept: application/vnd.github.sha" \
     "https://api.github.com/repos/$repo/commits/main" > "$app/.versao" 2>/dev/null || true
 
+  # Limpeza: sobras do instalador anterior e versões antigas das bibliotecas no cache.
+  rm -f "$raiz/uv/uvx" "$raiz/install.log"
+  "$raiz/uv/uv" cache prune || echo "Aviso: o cache não foi reduzido."
+
   echo "4 de 4: criando o atalho..."
   if [ -z "${MAPABR_SEM_ATALHO:-}" ]; then
     local atalho="$HOME/Desktop/Mapas Brasil.command"
@@ -86,8 +130,10 @@ main() {
     chmod +x "$atalho"
   fi
   rm -rf "$tmp"
+  trap - EXIT
   echo 'Pronto! Use o atalho "Mapas Brasil" na área de trabalho.'
   [ -n "${MAPABR_SEM_ABRIR:-}" ] || exec bash "$app/run.sh"
 }
 
 main "$@"
+exit

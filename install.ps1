@@ -6,13 +6,25 @@
     $repo = 'bpo-andre/mapabr'
     $raiz = if ($env:MAPABR_DIR) { $env:MAPABR_DIR } else { Join-Path $env:LOCALAPPDATA 'mapabr' }
     $app = Join-Path $raiz 'app'
+    $uvVersao = '0.13.12'
+    $uvHashes = @{
+        'x86_64'  = '12c4aa5774d2924cbc8b9b7a6b351951f9dfc5d7f11995742ed558434114bd1d'
+        'aarch64' = '7c824762c7e6b38f30b3284876b58aa891373e67b759f9b70e0dfc2b4d2e2765'
+    }
+    # Restos de instalacoes interrompidas: so pastas com o nome exato criado por este instalador.
+    Get-ChildItem ([IO.Path]::GetTempPath()) -Directory -Filter 'mapabr-*' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match '^mapabr-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' -and $_.LastWriteTime -lt (Get-Date).AddHours(-1) } |
+        Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ('mapabr-' + [guid]::NewGuid())
+    # Numa primeira instalacao que falhe, o que nao existia antes e removido.
+    $primeira = -not (Test-Path (Join-Path $app '.instalado'))
+    $criaveis = @('app', 'uv', 'python', 'cache' | Where-Object { -not (Test-Path (Join-Path $raiz $_)) })
     New-Item -ItemType Directory -Force $raiz, $tmp | Out-Null
     # A linha de instalacao roda na janela do usuario: guarda o que sera alterado para devolver no fim.
     $anterior = @{}
     foreach ($nome in 'Path', 'PYTHONPATH', 'PYTHONHOME', 'VIRTUAL_ENV', 'UV_PROJECT_ENVIRONMENT', 'UV_PYTHON',
         'UV_PYTHON_INSTALL_DIR', 'UV_CACHE_DIR', 'UV_PYTHON_PREFERENCE', 'UV_PYTHON_INSTALL_BIN',
-        'UV_PYTHON_INSTALL_REGISTRY', 'UV_UNMANAGED_INSTALL') {
+        'UV_PYTHON_INSTALL_REGISTRY') {
         $anterior[$nome] = [Environment]::GetEnvironmentVariable($nome, 'Process')
     }
     try {
@@ -54,10 +66,20 @@
         $uvProprio = Join-Path $raiz 'uv'
         $uv = Join-Path $uvProprio 'uv.exe'
         if (-not (Test-Path $uv)) {
-            $env:UV_UNMANAGED_INSTALL = $uvProprio
-            try { powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://astral.sh/uv/0.13.12/install.ps1 | iex" }
-            finally { $env:UV_UNMANAGED_INSTALL = $null }
-            if (-not (Test-Path $uv)) { throw 'Falha ao baixar o uv.' }
+            # Pacote oficial do uv, em versao fixa: baixado como arquivo e conferido antes de extrair.
+            $maquina = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
+            $arq = switch ($maquina) { 'AMD64' { 'x86_64' } 'ARM64' { 'aarch64' } default { throw "Processador nao suportado: $maquina" } }
+            $pacote = Join-Path $tmp 'uv.zip'
+            if ($env:MAPABR_UV_PACOTE) { Copy-Item $env:MAPABR_UV_PACOTE $pacote }
+            else { Invoke-WebRequest "https://github.com/astral-sh/uv/releases/download/$uvVersao/uv-$arq-pc-windows-msvc.zip" -OutFile $pacote -UseBasicParsing }
+            $fluxo = [IO.File]::OpenRead($pacote)
+            try { $hash = -join ([Security.Cryptography.SHA256]::Create().ComputeHash($fluxo) | ForEach-Object { $_.ToString('x2') }) }
+            finally { $fluxo.Dispose() }
+            if ($hash -ne $uvHashes[$arq]) { throw 'O pacote do uv nao confere com o esperado. Nada foi executado.' }
+            Expand-Archive $pacote (Join-Path $tmp 'uv')
+            New-Item -ItemType Directory -Force $uvProprio | Out-Null
+            Copy-Item (Join-Path $tmp 'uv\uv.exe') $uv
+            Remove-Item $pacote -Force
         }
 
         Write-Host '2 de 4: baixando o programa...'
@@ -97,24 +119,33 @@
         }
         try { (Invoke-RestMethod "https://api.github.com/repos/$repo/commits/main" -TimeoutSec 5).sha | Set-Content (Join-Path $app '.versao') } catch {}
 
+        # Limpeza: instalador anterior, versoes antigas das bibliotecas no cache e registro de erros.
+        Remove-Item (Join-Path $uvProprio 'uvx.exe'), (Join-Path $uvProprio 'uvw.exe'), (Join-Path $raiz 'install.log') -Force -ErrorAction SilentlyContinue
+        try { & $uv cache prune } catch { Write-Host 'Aviso: o cache nao foi reduzido.' }
+
         Write-Host '4 de 4: criando o atalho...'
         if (-not $env:MAPABR_SEM_ATALHO) {
-            $atalho = (New-Object -ComObject WScript.Shell).CreateShortcut(
-                (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Mapas Brasil.lnk'))
+            $mesa = if ($env:MAPABR_DESKTOP) { $env:MAPABR_DESKTOP } else { [Environment]::GetFolderPath('Desktop') }
+            $atalho = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $mesa 'Mapas Brasil.lnk'))
             $atalho.TargetPath = 'powershell.exe'
-            $atalho.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$app\run.ps1`""
+            $atalho.Arguments = "-NoProfile -ExecutionPolicy RemoteSigned -File `"$app\run.ps1`""
             $atalho.WorkingDirectory = $raiz
             $atalho.Save()
         }
         Write-Host 'Pronto! Use o atalho "Mapas Brasil" na area de trabalho.'
         if (-not $env:MAPABR_SEM_ABRIR) {
-            Start-Process powershell.exe "-NoProfile -ExecutionPolicy Bypass -File `"$app\run.ps1`""
+            Start-Process powershell.exe "-NoProfile -ExecutionPolicy RemoteSigned -File `"$app\run.ps1`""
         }
     } catch {
         "$(Get-Date -Format s) $($_ | Out-String)" | Add-Content (Join-Path $raiz 'install.log')
         Write-Host "ERRO: $($_.Exception.Message)" -ForegroundColor Red
         Write-Host "Confira a internet e tente de novo. Detalhes em $raiz\install.log"
         $global:LASTEXITCODE = 1
+        if ($primeira) {
+            foreach ($item in $criaveis) {
+                Remove-Item (Join-Path $raiz $item) -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
     } finally {
         foreach ($nome in $anterior.Keys) { [Environment]::SetEnvironmentVariable($nome, $anterior[$nome], 'Process') }
         Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue

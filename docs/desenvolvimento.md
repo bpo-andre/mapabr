@@ -51,6 +51,8 @@ uv run python dev/scripts/build_geo.py <PASTA>    # base geográfica em assets/g
 - Em "cidades", card e gráfico contam os mesmos pontos desenhados.
 - Cada texto do card e do gráfico tem uma opção própria para ocultar.
 
+- A área principal mostra somente o mapa: sem tabelas, contadores ou avisos sobre linhas e cidades.
+
 ## Estrutura
 
 ```

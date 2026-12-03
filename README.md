@@ -209,7 +209,7 @@ Os controles ficam na barra lateral, de cima para baixo:
    Cada texto tem sua caixa **Mostrar…**: desmarque para ocultar, sem precisar apagar o que escreveu.
    Com o título do gráfico em branco, ele usa o automático (*Cidades por UF* ou *Total por UF*).
 
-6. Clique em **Baixar SVG**.
+6. Clique em **Baixar SVG**, no alto da barra lateral. A área principal mostra somente o mapa.
 7. Para desligar o programa, use **⏻ Encerrar mapabr**, no alto da barra lateral.
 
 > 💡 Para um mapa só de **cidades atendidas**, use a escala **Tamanho fixo** com valor mínimo **1**.
@@ -251,9 +251,9 @@ Uma linha por cidade e indicador:
 - **Números:** formato brasileiro (`1.234,5`) ou número nativo do Excel.
 - **UF:** sigla ou nome do estado.
 - **Coluna opcional:** `codigo_ibge`, a forma mais segura de identificar a cidade.
-- **Linhas incompletas** (como totais) são ignoradas e listadas na tela.
+- **Linhas incompletas** (como totais) são ignoradas.
 - **Cidade não informada:** linhas com textos como `CIDADE NAO INFORMADA NA IMPORTACAO` são
-  removidas automaticamente, não entram no mapa nem na soma, e são listadas na tela.
+  removidas automaticamente e não entram no mapa nem na soma.
 - **Cidades repetidas** têm os valores somados.
 - **Fórmulas:** vale o último resultado salvo pelo Excel.
 

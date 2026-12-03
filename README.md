@@ -43,11 +43,19 @@ nem `uv`.
 | Windows | PowerShell | `irm https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.ps1 \| iex` |
 | Mac | Terminal | `curl -LsSf https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.sh \| bash` |
 
-O instalador faz o resto: baixa o `uv` (um programa único, que não depende de Python), o `uv` baixa
+O instalador faz o resto: baixa o pacote oficial do `uv` (um programa único, que não depende de
+Python), confere se está íntegro, o `uv` baixa
 o Python, monta o ambiente virtual, verifica e abre a ferramenta.
 
 É preciso apenas internet, com acesso a `github.com`, `astral.sh` e `pypi.org` (e aos servidores de
 download deles).
+
+> [!WARNING]
+> **Antivírus.** Alguns antivírus podem bloquear a instalação ou acusar ameaça. Isso acontece porque a
+> linha de instalação **baixa um script da internet e o executa**, técnica também usada em golpes, e o
+> mapabr não tem assinatura digital. Antes de instalar, você pode ler o script
+> ([Windows](install.ps1) · [Mac](install.sh)). Copie a linha somente desta página. **Se houver alerta,
+> não desative o antivírus:** pare e fale com a equipe de TI, informando a mensagem exibida.
 
 <p align="right"><a href="#topo">⬆️ Voltar ao topo</a></p>
 
@@ -108,6 +116,10 @@ existam no computador. Tudo fica na pasta do mapabr:
 | Registro do que a máquina já tinha | `instalacao.txt` |
 
 - As versões das dependências são as travadas no `uv.lock`.
+- Arquivos temporários são apagados ao fim, com sucesso ou erro. Se a **primeira** instalação
+  falhar, o que ela baixou também é removido, e fica só o registro do erro.
+- Depois de instalar ou atualizar, sobras de versões anteriores são removidas do cache. Se a janela
+  for fechada no meio, os temporários são apagados numa próxima execução (no Mac, pelo sistema).
 - Ao fim de cada instalação ou atualização, o ambiente é verificado. Se falhar em uma atualização, a
   versão anterior é restaurada.
 - Variáveis como `PYTHONPATH` e `VIRTUAL_ENV` são ignoradas pelo mapabr, sem alterar sua configuração.
@@ -129,7 +141,7 @@ Sem o atalho, use o terminal:
 
 ```powershell
 # Windows (PowerShell)
-powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\mapabr\app\run.ps1"
+powershell -ExecutionPolicy RemoteSigned -File "$env:LOCALAPPDATA\mapabr\app\run.ps1"
 ```
 
 ```bash
@@ -381,14 +393,11 @@ O desinstalador mostra o tamanho ocupado e pergunta o que fazer:
 Abra o **Windows PowerShell**, cole a linha e aperte **Enter**:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\mapabr\app\uninstall.ps1"
+powershell -ExecutionPolicy RemoteSigned -File "$env:LOCALAPPDATA\mapabr\app\uninstall.ps1"
 ```
 
-Se o arquivo não existir mais (instalação incompleta), use a versão da internet:
-
-```powershell
-iex (irm https://raw.githubusercontent.com/bpo-andre/mapabr/main/uninstall.ps1)
-```
+Se o arquivo não existir mais (instalação incompleta), rode a [linha de instalação](#-instalação)
+de novo para reparar e depois desinstale. Ou use a [remoção manual](#remoção-manual).
 
 ### Desinstalar no Mac
 
@@ -398,11 +407,8 @@ Abra o **Terminal**, cole a linha e aperte **Enter**:
 bash ~/mapabr-app/app/uninstall.sh
 ```
 
-Se o arquivo não existir mais (instalação incompleta), use a versão da internet:
-
-```bash
-curl -LsSf https://raw.githubusercontent.com/bpo-andre/mapabr/main/uninstall.sh | bash
-```
+Se o arquivo não existir mais (instalação incompleta), rode a [linha de instalação](#-instalação)
+de novo para reparar e depois desinstale. Ou use a [remoção manual](#remoção-manual).
 
 ### Remoção manual
 

@@ -53,6 +53,12 @@ uv run python dev/scripts/build_geo.py <PASTA>    # base geográfica em assets/g
 
 - A área principal mostra somente o mapa: sem tabelas, contadores ou avisos sobre linhas e cidades.
 
+- Fora a linha de instalação do README, nada baixa e executa script: sem `Invoke-Expression`, sem
+  `ExecutionPolicy Bypass`, e o `uv` vem do pacote oficial com SHA-256 fixado nos instaladores.
+  Ao mudar a versão do `uv`, atualize os quatro hashes.
+- Não teste instaladores iniciando um terminal com download e execução na linha de comando.
+- Todo temporário criado pelos scripts é apagado, com sucesso ou erro.
+
 ## Estrutura
 
 ```

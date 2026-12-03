@@ -21,6 +21,9 @@
     $criaveis = @('app', 'uv', 'python', 'cache' | Where-Object { -not (Test-Path (Join-Path $raiz $_)) })
     New-Item -ItemType Directory -Force $raiz, $tmp | Out-Null
     # A linha de instalacao roda na janela do usuario: guarda o que sera alterado para devolver no fim.
+    # Versao pedida (opcional). Vale so para esta execucao.
+    $pedida = $env:MAPABR_VERSAO
+    $env:MAPABR_VERSAO = $null
     $anterior = @{}
     foreach ($nome in 'Path', 'PYTHONPATH', 'PYTHONHOME', 'VIRTUAL_ENV', 'UV_PROJECT_ENVIRONMENT', 'UV_PYTHON',
         'UV_PYTHON_INSTALL_DIR', 'UV_CACHE_DIR', 'UV_PYTHON_PREFERENCE', 'UV_PYTHON_INSTALL_BIN',
@@ -84,8 +87,24 @@
 
         Write-Host '2 de 4: baixando o programa...'
         $zip = Join-Path $tmp 'mapabr.zip'
+        $tag = $null
+        if ($pedida) {
+            if ($pedida -notmatch '^v?(\d+\.\d+)(\.\d+)?$') { throw "Versao invalida: $pedida. Use o formato 1.0.0." }
+            $tag = 'v' + $Matches[1] + $(if ($Matches[2]) { $Matches[2] } else { '.0' })
+        }
         if ($env:MAPABR_ZIP) { Copy-Item $env:MAPABR_ZIP $zip }
-        else { Invoke-WebRequest "https://github.com/$repo/archive/refs/heads/main.zip" -OutFile $zip -UseBasicParsing }
+        else {
+            if (-not $tag) {
+                # A pagina "latest" redireciona para a ultima release publicada.
+                $r = Invoke-WebRequest "https://github.com/$repo/releases/latest" -Method Head -UseBasicParsing -TimeoutSec 20
+                $final = if ($r.BaseResponse.ResponseUri) { $r.BaseResponse.ResponseUri } else { $r.BaseResponse.RequestMessage.RequestUri }
+                if ("$final" -notmatch '/releases/tag/(v[\d.]+)$') { throw 'Nenhuma versao publicada foi encontrada.' }
+                $tag = $Matches[1]
+            }
+            Write-Host "Versao: $tag"
+            try { Invoke-WebRequest "https://github.com/$repo/archive/refs/tags/$tag.zip" -OutFile $zip -UseBasicParsing }
+            catch { throw "Nao foi possivel baixar a versao $tag. Confira se ela existe em https://github.com/$repo/releases" }
+        }
         Expand-Archive $zip (Join-Path $tmp 'x')
         $novo = (Get-ChildItem (Join-Path $tmp 'x') -Directory | Select-Object -First 1).FullName
         if (-not (Test-Path (Join-Path $novo 'app\main.py'))) { throw 'Pacote baixado incompleto.' }
@@ -117,7 +136,12 @@
             }
             throw
         }
-        try { (Invoke-RestMethod "https://api.github.com/repos/$repo/commits/main" -TimeoutSec 5).sha | Set-Content (Join-Path $app '.versao') } catch {}
+        if (-not $tag) {
+            $tag = 'v' + [regex]::Match((Get-Content (Join-Path $app 'mapabr\__init__.py') -Raw), '__version__ = "([^"]+)"').Groups[1].Value
+        }
+        Set-Content (Join-Path $app '.versao') $tag
+        # Versao escolhida pelo usuario fica fixada: o programa nao a troca sozinho.
+        if ($pedida) { New-Item -ItemType File -Force (Join-Path $app '.fixada') | Out-Null }
 
         # Limpeza: instalador anterior, versoes antigas das bibliotecas no cache e registro de erros.
         Remove-Item (Join-Path $uvProprio 'uvx.exe'), (Join-Path $uvProprio 'uvw.exe'), (Join-Path $raiz 'install.log') -Force -ErrorAction SilentlyContinue

@@ -91,8 +91,25 @@ main() {
   if [ ! -x "$raiz/uv/uv" ]; then instalar_uv "$raiz/uv"; fi
 
   echo "2 de 4: baixando o programa..."
+  local pedida="${MAPABR_VERSAO:-}" tag=""
+  unset MAPABR_VERSAO
+  if [ -n "$pedida" ]; then
+    [[ "$pedida" =~ ^v?[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "ERRO: versão inválida: $pedida. Use o formato 1.0.0."; exit 1; }
+    tag="v${pedida#v}"
+    [[ "$tag" =~ ^v[0-9]+\.[0-9]+$ ]] && tag="$tag.0"
+  fi
   if [ -n "${MAPABR_ZIP:-}" ]; then cp "$MAPABR_ZIP" "$tmp/mapabr.zip"
-  else curl -LsSf -o "$tmp/mapabr.zip" "https://github.com/$repo/archive/refs/heads/main.zip"; fi
+  else
+    if [ -z "$tag" ]; then
+      # A página "latest" redireciona para a última release publicada.
+      tag="$(curl -fsSLI -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest")"
+      tag="${tag##*/releases/tag/}"
+      [[ "$tag" =~ ^v[0-9.]+$ ]] || { echo "ERRO: nenhuma versão publicada foi encontrada."; exit 1; }
+    fi
+    echo "Versão: $tag"
+    curl -LsSf -o "$tmp/mapabr.zip" "https://github.com/$repo/archive/refs/tags/$tag.zip" ||
+      { echo "ERRO: não foi possível baixar a versão $tag. Confira em https://github.com/$repo/releases"; exit 1; }
+  fi
   unzip -q "$tmp/mapabr.zip" -d "$tmp/x"
   novo="$(find "$tmp/x" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
   [ -f "$novo/app/main.py" ] || { echo "ERRO: pacote baixado incompleto."; exit 1; }
@@ -116,8 +133,10 @@ main() {
     echo "ERRO: não foi possível instalar. Confira a internet e as mensagens acima e tente de novo."
     exit 1
   fi
-  curl -fsS -m 5 -H "Accept: application/vnd.github.sha" \
-    "https://api.github.com/repos/$repo/commits/main" > "$app/.versao" 2>/dev/null || true
+  [ -n "$tag" ] || tag="v$(sed -n 's/^__version__ = "\(.*\)"/\1/p' "$app/mapabr/__init__.py" | tr -d '\r')"
+  echo "$tag" > "$app/.versao"
+  # Versão escolhida pelo usuário fica fixada: o programa não a troca sozinho.
+  if [ -n "$pedida" ]; then touch "$app/.fixada"; fi
 
   # Limpeza: sobras do instalador anterior e versões antigas das bibliotecas no cache.
   rm -f "$raiz/uv/uvx" "$raiz/install.log"

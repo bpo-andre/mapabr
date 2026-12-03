@@ -38,15 +38,19 @@ if (Test-Path (Join-Path $app '.instalado')) {
     } catch { Write-Host 'Aviso: a limpeza de versoes anteriores nao foi concluida.' }
 }
 
-if (Test-Path (Join-Path $app '.instalado')) {
+if ((Test-Path (Join-Path $app '.instalado')) -and -not (Test-Path (Join-Path $app '.fixada'))) {
     try {
-        $remota = (Invoke-RestMethod "https://api.github.com/repos/$repo/commits/main" -TimeoutSec 5).sha
+        $r = Invoke-WebRequest "https://github.com/$repo/releases/latest" -Method Head -UseBasicParsing -TimeoutSec 5
+        $final = if ($r.BaseResponse.ResponseUri) { $r.BaseResponse.ResponseUri } else { $r.BaseResponse.RequestMessage.RequestUri }
+        if ("$final" -notmatch '/releases/tag/(v[\d.]+)$') { throw 'sem release' }
+        $remota = $Matches[1]
         $arquivo = Join-Path $app '.versao'
         $local = if (Test-Path $arquivo) { Get-Content $arquivo -TotalCount 1 } else { '' }
         if ($remota -ne $local) {
             Write-Host 'Nova versao encontrada, atualizando...'
             $env:MAPABR_DIR = Split-Path $app
             $env:MAPABR_SEM_ABRIR = '1'
+            $env:MAPABR_VERSAO = $null
             & (Join-Path $app 'install.ps1')
         }
     } catch { Write-Host 'Nao foi possivel atualizar. Abrindo a versao instalada.' }

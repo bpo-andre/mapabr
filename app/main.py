@@ -1,6 +1,4 @@
 import base64
-import csv
-import io
 import os
 import sys
 from dataclasses import asdict
@@ -191,7 +189,7 @@ with st.sidebar:
             st.success("Preset salvo.")
     st.caption(f"Arquivos locais: {USUARIO}")
 
-pontos, relatorio, totais = processar(linhas, indicador, data.apelidos(), substituir)
+pontos, _, totais = processar(linhas, indicador, data.apelidos(), substituir)
 filtro = set(escolhidas) | {u for r in regioes for u in REGIOES[r].split()}
 ufs = sorted(filtro or ESTADOS)
 total = sum(v for u, v in totais.items() if not filtro or u in filtro)
@@ -216,15 +214,3 @@ elif opcoes.card and opcoes.mostrar_soma and opcoes.card_valor == "soma" and abs
 if erros:
     with st.expander(f"{len(erros)} linha(s) ignorada(s) no arquivo", expanded=True):
         st.text("\n".join(erros[:200]))
-if relatorio:
-    trocadas = sum(r["situacao"] == "substituta" for r in relatorio)
-    fora = sum(r["situacao"] == "sem_posicao" for r in relatorio)
-    st.subheader("Conferência de cidades")
-    st.write(f"{trocadas} substituída(s), {fora} fora do mapa, "
-             f"{len(relatorio) - trocadas - fora} associada(s) por apelido ou proximidade.")
-    st.dataframe(relatorio, hide_index=True)
-    saida = io.StringIO()
-    w = csv.DictWriter(saida, fieldnames=list(relatorio[0]), delimiter=";")
-    w.writeheader()
-    w.writerows(relatorio)
-    st.download_button("Baixar conferência", saida.getvalue().encode("utf-8-sig"), "conferencia.csv")

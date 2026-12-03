@@ -139,14 +139,21 @@ bash ~/mapabr-app/app/run.sh
 
 **Para encerrar**
 
-- Clique na janela do terminal e aperte **Ctrl + C**, ou simplesmente feche a janela. No Mac, use
-  **Control + C** e confirme se o Terminal perguntar.
+1. Na barra lateral, clique em **⏻ Encerrar mapabr**. Ali aparecem o endereço e o processo do
+   servidor em uso.
+2. Clique em **Confirmar encerramento**.
+3. Quando aparecer o aviso, feche a aba. No Windows, a janela do terminal aberta pelo atalho se
+   fecha sozinha; no Mac, ela pode continuar aberta, já sem o programa rodando.
+
+Se a tela não responder, feche a janela do terminal ou aperte **Ctrl + C** nela (**Control + C** no
+Mac).
 
 **Atenção**
 
 - Fechar só a aba do navegador **não encerra** o programa. Para voltar à tela, abra o endereço
   mostrado no terminal.
-- Abrir o atalho de novo sem encerrar cria uma segunda cópia, em outro endereço.
+- Abrir o atalho de novo sem encerrar cria uma segunda cópia, em outro endereço. O botão encerra
+  apenas a cópia mostrada naquela aba.
 
 ### No dia a dia
 
@@ -184,6 +191,7 @@ Os controles ficam na barra lateral, de cima para baixo:
 
 6. **Confira as cidades** na tabela abaixo do mapa.
 7. Clique em **Baixar SVG**.
+8. Para desligar o programa, use **⏻ Encerrar mapabr**, no alto da barra lateral.
 
 > 💡 Para um mapa só de **cidades atendidas**, use a escala **Tamanho fixo** com valor mínimo **1**.
 > Nessa escala, o tamanho é o raio mínimo vezes o multiplicador.
@@ -218,6 +226,8 @@ Uma linha por cidade e indicador:
 - **UF:** sigla ou nome do estado.
 - **Coluna opcional:** `codigo_ibge`, a forma mais segura de identificar a cidade.
 - **Linhas incompletas** (como totais) são ignoradas e listadas na tela.
+- **Cidade não informada:** linhas com textos como `CIDADE NAO INFORMADA NA IMPORTACAO` são
+  removidas automaticamente, não entram no mapa nem na soma, e são listadas na tela.
 - **Cidades repetidas** têm os valores somados.
 - **Fórmulas:** vale o último resultado salvo pelo Excel.
 
@@ -318,6 +328,7 @@ apelidos.
 |---|---|
 | A instalação falhou no Windows | confira a internet e rode a linha de novo; os detalhes ficam em `%LOCALAPPDATA%\mapabr\install.log` |
 | A instalação falhou no Mac | confira a internet e rode a linha de novo; os detalhes aparecem no Terminal |
+| Quero desligar o programa | use **⏻ Encerrar mapabr** ([detalhes](#iniciar-e-encerrar)) |
 | O navegador não abriu | copie para o navegador o endereço `http://localhost:...` mostrado no terminal |
 | "Cabeçalho não encontrado" | confira se `uf`, `cidade`, `nome_indicador` e `indicador` estão na mesma linha |
 | Uma cidade caiu no lugar errado | veja a conferência; use `codigo_ibge` ou um apelido |

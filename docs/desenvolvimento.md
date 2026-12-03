@@ -28,7 +28,8 @@ Os comandos abaixo dependem da pasta local `dev/`, que **não é versionada**.
 
 ```bash
 uv run --with pytest pytest -c dev/pytest.ini -p no:cacheprovider
-uv run python dev/scripts/gerar_imagens.py        # imagens do README
+uv run python dev/scripts/gerar_imagens.py        # imagens SVG do README
+uv run --with playwright python dev/scripts/capturar_tela.py <URL>  # captura da interface
 uv run python dev/scripts/gerar_exemplo.py        # CSV fictício de exemplo
 uv run python dev/scripts/build_geo.py <PASTA>    # base geográfica em assets/geo
 ```
@@ -41,11 +42,19 @@ uv run python dev/scripts/build_geo.py <PASTA>    # base geográfica em assets/g
 | `ibge_mun.json` | https://servicodados.ibge.gov.br/api/v1/localidades/municipios |
 | `ufs.geojson` | https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo%2Bjson&intrarregiao=UF&qualidade=minima |
 
+## Comportamentos a preservar
+
+- Os scripts `.ps1` rodam na janela do usuário: devolvem as variáveis de ambiente e a pasta atual.
+- O botão de encerrar sai com código 0, para `run.ps1` fechar sem acusar erro.
+- Linhas cuja cidade é um texto de "não informada" são removidas na leitura (`SEM_CIDADE`, em
+  `mapabr/data.py`).
+
 ## Estrutura
 
 ```
 app/        interface (Streamlit)
-mapabr/     leitura, associação de cidades, desenho do SVG e verificação do ambiente
+mapabr/     leitura, associação de cidades, desenho do SVG, verificação do ambiente
+            e encerramento do servidor
 assets/geo/ municípios e contornos das UFs
 data/       catálogo incluído no programa
 themes/     identidades visuais (somente cores)
@@ -55,6 +64,7 @@ docs/       imagens do README e esta página
 
 ## Publicação
 
+- A captura da interface deve ser feita com `MAPABR_HOME` apontando para uma pasta vazia.
 - O que for enviado à branch `main` chega aos usuários na próxima abertura do programa.
 - O repositório é público. Tudo em `data/` fica visível e permanece no histórico, inclusive todas as
   planilhas e colunas de um Excel, mesmo as ocultas.

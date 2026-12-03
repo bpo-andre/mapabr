@@ -209,9 +209,8 @@ Os controles ficam na barra lateral, de cima para baixo:
    Cada texto tem sua caixa **Mostrar…**: desmarque para ocultar, sem precisar apagar o que escreveu.
    Com o título do gráfico em branco, ele usa o automático (*Cidades por UF* ou *Total por UF*).
 
-6. **Confira as cidades** na tabela abaixo do mapa.
-7. Clique em **Baixar SVG**.
-8. Para desligar o programa, use **⏻ Encerrar mapabr**, no alto da barra lateral.
+6. Clique em **Baixar SVG**.
+7. Para desligar o programa, use **⏻ Encerrar mapabr**, no alto da barra lateral.
 
 > 💡 Para um mapa só de **cidades atendidas**, use a escala **Tamanho fixo** com valor mínimo **1**.
 > Nessa escala, o tamanho é o raio mínimo vezes o multiplicador.
@@ -342,11 +341,8 @@ Sem inteligência artificial, sempre dentro da UF informada, nesta ordem:
 > [!IMPORTANT]
 > Sem correspondência segura, o ponto vai para **outro município da mesma UF**, que não seja a
 > capital nem esteja em uso. A escolha é determinística: o mesmo arquivo gera o mesmo mapa.
-> **Esse ponto não indica atendimento naquele local.** A tela lista cada troca, o SVG a marca no
-> atributo `data-substitui`, e a opção **Substituir cidades não encontradas** pode ser desligada.
-
-Antes de usar um mapa, revise a **Conferência de cidades** e corrija a planilha ou cadastre
-apelidos.
+> **Esse ponto não indica atendimento naquele local.** O mapa é aproximado. O SVG marca cada troca
+> no atributo `data-substitui`, e a opção **Substituir cidades não encontradas** pode ser desligada.
 
 <p align="right"><a href="#topo">⬆️ Voltar ao topo</a></p>
 
@@ -359,7 +355,7 @@ apelidos.
 | Quero desligar o programa | use **⏻ Encerrar mapabr** ([detalhes](#iniciar-e-encerrar)) |
 | O navegador não abriu | copie para o navegador o endereço `http://localhost:...` mostrado no terminal |
 | "Cabeçalho não encontrado" | confira se `uf`, `cidade`, `nome_indicador` e `indicador` estão na mesma linha |
-| Uma cidade caiu no lugar errado | veja a conferência; use `codigo_ibge` ou um apelido |
+| Uma cidade caiu no lugar errado | use a coluna `codigo_ibge` ou cadastre um apelido |
 | O logo não aparece | marque **Mostrar logo** e escolha a imagem |
 | A fonte mudou em outro computador | envie a fonte em **Fonte**, para embuti-la no SVG |
 

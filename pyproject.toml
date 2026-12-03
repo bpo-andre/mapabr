@@ -1,6 +1,6 @@
 [project]
 name = "mapabr"
-version = "0.1.0"
+version = "1.0.0"
 description = "Mapas do Brasil em SVG"
 requires-python = ">=3.11"
 dependencies = [

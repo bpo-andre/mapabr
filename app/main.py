@@ -8,9 +8,9 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from mapabr import config, data, servidor  # noqa: E402
+from mapabr import __version__, config, data, servidor  # noqa: E402
 from mapabr.match import ESTADOS  # noqa: E402
-from mapabr.paths import pasta_usuario  # noqa: E402
+from mapabr.paths import RAIZ, pasta_usuario  # noqa: E402
 from mapabr.pipeline import preparar  # noqa: E402
 from mapabr.render import CANTOS, FORMATOS, Opcoes, renderizar, titulo_automatico_barras  # noqa: E402
 from mapabr.scale import ESCALAS  # noqa: E402
@@ -64,6 +64,8 @@ with st.sidebar:
         st.button("Confirmar encerramento", type="primary",
                   on_click=lambda: st.session_state.update(encerrar=True))
     baixar = st.empty()  # preenchido depois de desenhar o mapa
+    st.caption(f"mapabr versão **{__version__}**"
+               + (" · fixada, não atualiza sozinha" if (RAIZ / ".fixada").exists() else ""))
     st.header("Dados")
     catalogo = data.catalogo()
     origem = st.radio("Origem", ["Catálogo", "Enviar arquivo"], horizontal=True)

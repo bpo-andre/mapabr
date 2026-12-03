@@ -1,6 +1,7 @@
 import base64
 import csv
 import io
+import os
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -9,7 +10,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from mapabr import config, data  # noqa: E402
+from mapabr import config, data, servidor  # noqa: E402
 from mapabr.match import ESTADOS  # noqa: E402
 from mapabr.paths import pasta_usuario  # noqa: E402
 from mapabr.pipeline import preparar  # noqa: E402
@@ -46,7 +47,24 @@ def processar(linhas, indicador, apelidos, substituir):
     return preparar(linhas, indicador, apelidos, substituir)
 
 
+if st.session_state.get("encerrar"):
+    # Tela cheia: cobre os restos da página anterior e o aviso de conexão perdida do Streamlit.
+    st.html("<style>[data-testid='stDialog']{display:none !important}</style>"
+            "<div style='position:fixed;inset:0;z-index:2147483647;background:#0e0f12;color:#fff;"
+            "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px'>"
+            "<div style='font-size:28px;font-weight:700;color:#ffbd00'>mapabr encerrado</div>"
+            "<div>Pode fechar esta aba.</div>"
+            "<div style='color:#a2a6b0'>Para abrir de novo, use o atalho Mapas Brasil.</div></div>")
+    servidor.encerrar()
+    st.stop()
+
 with st.sidebar:
+    with st.popover("⏻ Encerrar mapabr", width="stretch"):
+        st.write(f"Servidor rodando em `http://localhost:{st.get_option('server.port')}` "
+                 f"(processo {os.getpid()}).")
+        st.caption("Encerrar desliga o programa neste computador. Presets salvos são mantidos.")
+        st.button("Confirmar encerramento", type="primary",
+                  on_click=lambda: st.session_state.update(encerrar=True))
     st.header("Dados")
     catalogo = data.catalogo()
     origem = st.radio("Origem", ["Catálogo", "Enviar arquivo"], horizontal=True)

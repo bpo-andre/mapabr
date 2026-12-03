@@ -1,0 +1,842 @@
+uf;cidade;nome_indicador;indicador
+MG;Joaíma;Serviços prestados;1
+MG;Joaíma;Clientes atendidos;1
+RN;Umarizal;Serviços prestados;1
+RN;Umarizal;Clientes atendidos;1
+RJ;Quatis;Serviços prestados;1
+RJ;Quatis;Clientes atendidos;1
+GO;Aloândia;Serviços prestados;3
+GO;Aloândia;Clientes atendidos;1
+TO;Novo Acordo;Serviços prestados;1
+TO;Novo Acordo;Clientes atendidos;1
+MA;Pinheiro;Serviços prestados;2
+MA;Pinheiro;Clientes atendidos;1
+SC;Descanso;Serviços prestados;1
+SC;Descanso;Clientes atendidos;1
+PI;João Costa;Serviços prestados;1
+PI;João Costa;Clientes atendidos;1
+MG;São Pedro do Suaçuí;Serviços prestados;1
+MG;São Pedro do Suaçuí;Clientes atendidos;1
+RS;Floriano Peixoto;Serviços prestados;2
+RS;Floriano Peixoto;Clientes atendidos;1
+MA;Barra do Corda;Serviços prestados;1
+MA;Barra do Corda;Clientes atendidos;1
+PR;Ouro Verde do Oeste;Serviços prestados;1
+PR;Ouro Verde do Oeste;Clientes atendidos;1
+SE;Boquim;Serviços prestados;45
+SE;Boquim;Clientes atendidos;15
+AP;Pracuúba;Serviços prestados;4
+AP;Pracuúba;Clientes atendidos;1
+PI;Buriti dos Montes;Serviços prestados;25
+PI;Buriti dos Montes;Clientes atendidos;8
+SP;Jarinu;Serviços prestados;1
+SP;Jarinu;Clientes atendidos;1
+SP;Dourado;Serviços prestados;1
+SP;Dourado;Clientes atendidos;1
+MA;Morros;Serviços prestados;1
+MA;Morros;Clientes atendidos;1
+BA;Heliópolis;Serviços prestados;3
+BA;Heliópolis;Clientes atendidos;1
+PI;Elesbão Veloso;Serviços prestados;1
+PI;Elesbão Veloso;Clientes atendidos;1
+SC;Porto Belo;Serviços prestados;1
+SC;Porto Belo;Clientes atendidos;1
+SP;Guariba;Serviços prestados;1
+SP;Guariba;Clientes atendidos;1
+MA;Bom Jesus das Selvas;Serviços prestados;9
+MA;Bom Jesus das Selvas;Clientes atendidos;3
+RS;Arvorezinha;Serviços prestados;4
+RS;Arvorezinha;Clientes atendidos;1
+CE;Novo Oriente;Serviços prestados;1
+CE;Novo Oriente;Clientes atendidos;1
+BA;Abaré;Serviços prestados;1
+BA;Abaré;Clientes atendidos;1
+MS;Ribas do Rio Pardo;Serviços prestados;9
+MS;Ribas do Rio Pardo;Clientes atendidos;3
+MS;Guia Lopes da Laguna;Serviços prestados;2
+MS;Guia Lopes da Laguna;Clientes atendidos;1
+RS;Fontoura Xavier;Serviços prestados;2
+RS;Fontoura Xavier;Clientes atendidos;1
+MA;Chapadinha;Serviços prestados;1
+MA;Chapadinha;Clientes atendidos;1
+RS;Crissiumal;Serviços prestados;1
+RS;Crissiumal;Clientes atendidos;1
+RS;Harmonia;Serviços prestados;2
+RS;Harmonia;Clientes atendidos;1
+RJ;São João de Meriti;Serviços prestados;1
+RJ;São João de Meriti;Clientes atendidos;1
+TO;Pequizeiro;Serviços prestados;1
+TO;Pequizeiro;Clientes atendidos;1
+SE;Rosário do Catete;Serviços prestados;12
+SE;Rosário do Catete;Clientes atendidos;4
+TO;Luzinópolis;Serviços prestados;2
+TO;Luzinópolis;Clientes atendidos;1
+SC;São José do Cedro;Serviços prestados;4
+SC;São José do Cedro;Clientes atendidos;1
+RN;Barcelona;Serviços prestados;1
+RN;Barcelona;Clientes atendidos;1
+MG;Cana Verde;Serviços prestados;5
+MG;Cana Verde;Clientes atendidos;1
+SP;Embaúba;Serviços prestados;1
+SP;Embaúba;Clientes atendidos;1
+RN;Pedro Velho;Serviços prestados;6
+RN;Pedro Velho;Clientes atendidos;2
+SC;Ipumirim;Serviços prestados;1
+SC;Ipumirim;Clientes atendidos;1
+CE;Ibicuitinga;Serviços prestados;1
+CE;Ibicuitinga;Clientes atendidos;1
+RS;Campinas do Sul;Serviços prestados;2
+RS;Campinas do Sul;Clientes atendidos;1
+MG;São Gonçalo do Rio Preto;Serviços prestados;10
+MG;São Gonçalo do Rio Preto;Clientes atendidos;3
+SC;Turvo;Serviços prestados;1
+SC;Turvo;Clientes atendidos;1
+PE;Barreiros;Serviços prestados;1
+PE;Barreiros;Clientes atendidos;1
+PI;Santa Luz;Serviços prestados;1
+PI;Santa Luz;Clientes atendidos;1
+RS;Estrela;Serviços prestados;1
+RS;Estrela;Clientes atendidos;1
+RS;Campos Borges;Serviços prestados;1
+RS;Campos Borges;Clientes atendidos;1
+MT;Ipiranga do Norte;Serviços prestados;1
+MT;Ipiranga do Norte;Clientes atendidos;1
+PE;Igarassu;Serviços prestados;1
+PE;Igarassu;Clientes atendidos;1
+MG;Tiradentes;Serviços prestados;1
+MG;Tiradentes;Clientes atendidos;1
+PI;Monte Alegre do Piauí;Serviços prestados;1
+PI;Monte Alegre do Piauí;Clientes atendidos;1
+SC;Ouro;Serviços prestados;1
+SC;Ouro;Clientes atendidos;1
+MA;Davinópolis;Serviços prestados;3
+MA;Davinópolis;Clientes atendidos;1
+RS;Arambaré;Serviços prestados;1
+RS;Arambaré;Clientes atendidos;1
+MA;Buriti;Serviços prestados;1
+MA;Buriti;Clientes atendidos;1
+RS;Tunas;Serviços prestados;1
+RS;Tunas;Clientes atendidos;1
+AL;Jacuípe;Serviços prestados;1
+AL;Jacuípe;Clientes atendidos;1
+PR;Itaguajé;Serviços prestados;1
+PR;Itaguajé;Clientes atendidos;1
+SC;Braço do Norte;Serviços prestados;1
+SC;Braço do Norte;Clientes atendidos;1
+SP;Indaiatuba;Serviços prestados;1
+SP;Indaiatuba;Clientes atendidos;1
+MG;Gurinhatã;Serviços prestados;3
+MG;Gurinhatã;Clientes atendidos;1
+SP;São Francisco;Serviços prestados;2
+SP;São Francisco;Clientes atendidos;1
+SP;Poloni;Serviços prestados;1
+SP;Poloni;Clientes atendidos;1
+MG;São Geraldo do Baixio;Serviços prestados;1
+MG;São Geraldo do Baixio;Clientes atendidos;1
+MG;Coromandel;Serviços prestados;11
+MG;Coromandel;Clientes atendidos;3
+BA;Jaguaquara;Serviços prestados;1
+BA;Jaguaquara;Clientes atendidos;1
+PE;Aliança;Serviços prestados;4
+PE;Aliança;Clientes atendidos;1
+BA;Irará;Serviços prestados;1
+BA;Irará;Clientes atendidos;1
+PI;Alagoinha do Piauí;Serviços prestados;1
+PI;Alagoinha do Piauí;Clientes atendidos;1
+RS;Cerro Grande;Serviços prestados;5
+RS;Cerro Grande;Clientes atendidos;1
+MG;Coronel Xavier Chaves;Serviços prestados;1
+MG;Coronel Xavier Chaves;Clientes atendidos;1
+PR;Wenceslau Braz;Serviços prestados;1
+PR;Wenceslau Braz;Clientes atendidos;1
+PR;Iguatu;Serviços prestados;2
+PR;Iguatu;Clientes atendidos;1
+MG;Pedra do Anta;Serviços prestados;39
+MG;Pedra do Anta;Clientes atendidos;13
+SP;Paulicéia;Serviços prestados;1
+SP;Paulicéia;Clientes atendidos;1
+MG;Cambuí;Serviços prestados;5
+MG;Cambuí;Clientes atendidos;1
+RS;São Domingos do Sul;Serviços prestados;3
+RS;São Domingos do Sul;Clientes atendidos;1
+MA;Presidente Dutra;Serviços prestados;2
+MA;Presidente Dutra;Clientes atendidos;1
+CE;Iguatu;Serviços prestados;1
+CE;Iguatu;Clientes atendidos;1
+PR;Prado Ferreira;Serviços prestados;1
+PR;Prado Ferreira;Clientes atendidos;1
+PB;Malta;Serviços prestados;1
+PB;Malta;Clientes atendidos;1
+MG;Passos;Serviços prestados;1
+MG;Passos;Clientes atendidos;1
+PB;Alagoa Nova;Serviços prestados;1
+PB;Alagoa Nova;Clientes atendidos;1
+PR;Curitiba;Serviços prestados;3
+PR;Curitiba;Clientes atendidos;1
+SP;Franco da Rocha;Serviços prestados;1
+SP;Franco da Rocha;Clientes atendidos;1
+TO;Araguaçu;Serviços prestados;1
+TO;Araguaçu;Clientes atendidos;1
+GO;Morro Agudo de Goiás;Serviços prestados;1
+GO;Morro Agudo de Goiás;Clientes atendidos;1
+MA;São Luís;Serviços prestados;5
+MA;São Luís;Clientes atendidos;1
+SC;Serra Alta;Serviços prestados;6
+SC;Serra Alta;Clientes atendidos;2
+RS;Carazinho;Serviços prestados;2
+RS;Carazinho;Clientes atendidos;1
+MG;Guidoval;Serviços prestados;1
+MG;Guidoval;Clientes atendidos;1
+MG;Paineiras;Serviços prestados;1
+MG;Paineiras;Clientes atendidos;1
+MG;Prudente de Morais;Serviços prestados;1
+MG;Prudente de Morais;Clientes atendidos;1
+RS;Mostardas;Serviços prestados;1
+RS;Mostardas;Clientes atendidos;1
+PR;Itambaracá;Serviços prestados;1
+PR;Itambaracá;Clientes atendidos;1
+RS;Entre-Ijuís;Serviços prestados;1
+RS;Entre-Ijuís;Clientes atendidos;1
+SP;Queluz;Serviços prestados;1
+SP;Queluz;Clientes atendidos;1
+MA;Matinha;Serviços prestados;19
+MA;Matinha;Clientes atendidos;6
+PI;Jacobina do Piauí;Serviços prestados;26
+PI;Jacobina do Piauí;Clientes atendidos;8
+BA;Tanquinho;Serviços prestados;2
+BA;Tanquinho;Clientes atendidos;1
+SP;Tupã;Serviços prestados;1
+SP;Tupã;Clientes atendidos;1
+GO;Itaguaru;Serviços prestados;21
+GO;Itaguaru;Clientes atendidos;7
+MA;Graça Aranha;Serviços prestados;1
+MA;Graça Aranha;Clientes atendidos;1
+MA;Cantanhede;Serviços prestados;1
+MA;Cantanhede;Clientes atendidos;1
+MG;Fortaleza de Minas;Serviços prestados;1
+MG;Fortaleza de Minas;Clientes atendidos;1
+MT;Santa Terezinha;Serviços prestados;1
+MT;Santa Terezinha;Clientes atendidos;1
+RS;Derrubadas;Serviços prestados;1
+RS;Derrubadas;Clientes atendidos;1
+SP;Onda Verde;Serviços prestados;1
+SP;Onda Verde;Clientes atendidos;1
+MG;Bonito de Minas;Serviços prestados;1
+MG;Bonito de Minas;Clientes atendidos;1
+ES;Santa Teresa;Serviços prestados;1
+ES;Santa Teresa;Clientes atendidos;1
+GO;Mundo Novo;Serviços prestados;1
+GO;Mundo Novo;Clientes atendidos;1
+MG;Pirapora;Serviços prestados;1
+MG;Pirapora;Clientes atendidos;1
+PA;Capanema;Serviços prestados;1
+PA;Capanema;Clientes atendidos;1
+SP;Santa Clara d'Oeste;Serviços prestados;1
+SP;Santa Clara d'Oeste;Clientes atendidos;1
+MG;Santa Cruz de Minas;Serviços prestados;1
+MG;Santa Cruz de Minas;Clientes atendidos;1
+PB;Passagem;Serviços prestados;1
+PB;Passagem;Clientes atendidos;1
+RS;São Leopoldo;Serviços prestados;1
+RS;São Leopoldo;Clientes atendidos;1
+CE;Guaramiranga;Serviços prestados;1
+CE;Guaramiranga;Clientes atendidos;1
+PR;Guaraci;Serviços prestados;2
+PR;Guaraci;Clientes atendidos;1
+MA;Boa Vista do Gurupi;Serviços prestados;1
+MA;Boa Vista do Gurupi;Clientes atendidos;1
+SE;Malhada dos Bois;Serviços prestados;3
+SE;Malhada dos Bois;Clientes atendidos;1
+MG;Cajuri;Serviços prestados;2
+MG;Cajuri;Clientes atendidos;1
+CE;Tabuleiro do Norte;Serviços prestados;3
+CE;Tabuleiro do Norte;Clientes atendidos;1
+BA;Itororó;Serviços prestados;6
+BA;Itororó;Clientes atendidos;2
+RJ;Tanguá;Serviços prestados;1
+RJ;Tanguá;Clientes atendidos;1
+RJ;Iguaba Grande;Serviços prestados;1
+RJ;Iguaba Grande;Clientes atendidos;1
+PR;Itaipulândia;Serviços prestados;44
+PR;Itaipulândia;Clientes atendidos;14
+MA;Urbano Santos;Serviços prestados;1
+MA;Urbano Santos;Clientes atendidos;1
+PB;Mogeiro;Serviços prestados;3
+PB;Mogeiro;Clientes atendidos;1
+SP;Paulo de Faria;Serviços prestados;2
+SP;Paulo de Faria;Clientes atendidos;1
+SP;Andradina;Serviços prestados;1
+SP;Andradina;Clientes atendidos;1
+SC;Penha;Serviços prestados;5
+SC;Penha;Clientes atendidos;1
+MG;Antônio Dias;Serviços prestados;7
+MG;Antônio Dias;Clientes atendidos;2
+RN;Goianinha;Serviços prestados;2
+RN;Goianinha;Clientes atendidos;1
+SP;Itapirapuã Paulista;Serviços prestados;3
+SP;Itapirapuã Paulista;Clientes atendidos;1
+SC;Pinheiro Preto;Serviços prestados;4
+SC;Pinheiro Preto;Clientes atendidos;1
+MG;Araçuaí;Serviços prestados;1
+MG;Araçuaí;Clientes atendidos;1
+SP;Colômbia;Serviços prestados;1
+SP;Colômbia;Clientes atendidos;1
+MG;Santa Rosa da Serra;Serviços prestados;1
+MG;Santa Rosa da Serra;Clientes atendidos;1
+ES;Conceição da Barra;Serviços prestados;5
+ES;Conceição da Barra;Clientes atendidos;1
+BA;Caém;Serviços prestados;4
+BA;Caém;Clientes atendidos;1
+RN;Upanema;Serviços prestados;4
+RN;Upanema;Clientes atendidos;1
+PI;Aroazes;Serviços prestados;2
+PI;Aroazes;Clientes atendidos;1
+PB;Serra da Raiz;Serviços prestados;7
+PB;Serra da Raiz;Clientes atendidos;2
+RN;Vera Cruz;Serviços prestados;2
+RN;Vera Cruz;Clientes atendidos;1
+BA;Campo Formoso;Serviços prestados;2
+BA;Campo Formoso;Clientes atendidos;1
+GO;Cristalina;Serviços prestados;1
+GO;Cristalina;Clientes atendidos;1
+BA;Capim Grosso;Serviços prestados;1
+BA;Capim Grosso;Clientes atendidos;1
+AM;Guajará;Serviços prestados;1
+AM;Guajará;Clientes atendidos;1
+PR;Campo Mourão;Serviços prestados;1
+PR;Campo Mourão;Clientes atendidos;1
+RS;Jacutinga;Serviços prestados;1
+RS;Jacutinga;Clientes atendidos;1
+PE;Buenos Aires;Serviços prestados;5
+PE;Buenos Aires;Clientes atendidos;1
+BA;Ribeira do Amparo;Serviços prestados;2
+BA;Ribeira do Amparo;Clientes atendidos;1
+MG;Belo Horizonte;Serviços prestados;2
+MG;Belo Horizonte;Clientes atendidos;1
+RO;Chupinguaia;Serviços prestados;2
+RO;Chupinguaia;Clientes atendidos;1
+RN;Riachuelo;Serviços prestados;2
+RN;Riachuelo;Clientes atendidos;1
+SP;Elisiário;Serviços prestados;1
+SP;Elisiário;Clientes atendidos;1
+SC;Concórdia;Serviços prestados;1
+SC;Concórdia;Clientes atendidos;1
+MG;Seritinga;Serviços prestados;4
+MG;Seritinga;Clientes atendidos;1
+RS;São Jorge;Serviços prestados;3
+RS;São Jorge;Clientes atendidos;1
+RS;Barão do Triunfo;Serviços prestados;1
+RS;Barão do Triunfo;Clientes atendidos;1
+MG;Itaipé;Serviços prestados;2
+MG;Itaipé;Clientes atendidos;1
+CE;Penaforte;Serviços prestados;2
+CE;Penaforte;Clientes atendidos;1
+PR;Rolândia;Serviços prestados;1
+PR;Rolândia;Clientes atendidos;1
+RS;Travesseiro;Serviços prestados;3
+RS;Travesseiro;Clientes atendidos;1
+GO;Cabeceiras;Serviços prestados;1
+GO;Cabeceiras;Clientes atendidos;1
+GO;São João d'Aliança;Serviços prestados;1
+GO;São João d'Aliança;Clientes atendidos;1
+TO;Talismã;Serviços prestados;1
+TO;Talismã;Clientes atendidos;1
+SP;Rancharia;Serviços prestados;3
+SP;Rancharia;Clientes atendidos;1
+SC;Timbó Grande;Serviços prestados;1
+SC;Timbó Grande;Clientes atendidos;1
+RJ;Mangaratiba;Serviços prestados;3
+RJ;Mangaratiba;Clientes atendidos;1
+RJ;Teresópolis;Serviços prestados;29
+RJ;Teresópolis;Clientes atendidos;9
+SP;Adolfo;Serviços prestados;1
+SP;Adolfo;Clientes atendidos;1
+RJ;Paty do Alferes;Serviços prestados;1
+RJ;Paty do Alferes;Clientes atendidos;1
+PI;Santo Antônio dos Milagres;Serviços prestados;1
+PI;Santo Antônio dos Milagres;Clientes atendidos;1
+PR;Bela Vista da Caroba;Serviços prestados;2
+PR;Bela Vista da Caroba;Clientes atendidos;1
+MT;Barão de Melgaço;Serviços prestados;3
+MT;Barão de Melgaço;Clientes atendidos;1
+SP;Alumínio;Serviços prestados;2
+SP;Alumínio;Clientes atendidos;1
+MA;Coelho Neto;Serviços prestados;2
+MA;Coelho Neto;Clientes atendidos;1
+PE;Lagoa do Carro;Serviços prestados;1
+PE;Lagoa do Carro;Clientes atendidos;1
+MA;Lagoa do Mato;Serviços prestados;1
+MA;Lagoa do Mato;Clientes atendidos;1
+AL;Olho d'Água das Flores;Serviços prestados;1
+AL;Olho d'Água das Flores;Clientes atendidos;1
+SP;Mococa;Serviços prestados;3
+SP;Mococa;Clientes atendidos;1
+PB;Imaculada;Serviços prestados;1
+PB;Imaculada;Clientes atendidos;1
+CE;Antonina do Norte;Serviços prestados;2
+CE;Antonina do Norte;Clientes atendidos;1
+MG;Padre Paraíso;Serviços prestados;1
+MG;Padre Paraíso;Clientes atendidos;1
+RS;Pinheirinho do Vale;Serviços prestados;1
+RS;Pinheirinho do Vale;Clientes atendidos;1
+TO;Santa Terezinha do Tocantins;Serviços prestados;1
+TO;Santa Terezinha do Tocantins;Clientes atendidos;1
+PI;Ribeira do Piauí;Serviços prestados;2
+PI;Ribeira do Piauí;Clientes atendidos;1
+RO;Ariquemes;Serviços prestados;2
+RO;Ariquemes;Clientes atendidos;1
+RS;Barra do Ribeiro;Serviços prestados;2
+RS;Barra do Ribeiro;Clientes atendidos;1
+SC;Erval Velho;Serviços prestados;1
+SC;Erval Velho;Clientes atendidos;1
+PI;Porto;Serviços prestados;1
+PI;Porto;Clientes atendidos;1
+MG;São João do Paraíso;Serviços prestados;1
+MG;São João do Paraíso;Clientes atendidos;1
+RS;Seberi;Serviços prestados;1
+RS;Seberi;Clientes atendidos;1
+PA;Itaituba;Serviços prestados;1
+PA;Itaituba;Clientes atendidos;1
+MA;Nova Olinda do Maranhão;Serviços prestados;7
+MA;Nova Olinda do Maranhão;Clientes atendidos;2
+AL;Mata Grande;Serviços prestados;1
+AL;Mata Grande;Clientes atendidos;1
+RS;Selbach;Serviços prestados;32
+RS;Selbach;Clientes atendidos;10
+MG;Verdelândia;Serviços prestados;12
+MG;Verdelândia;Clientes atendidos;4
+RN;São Vicente;Serviços prestados;1
+RN;São Vicente;Clientes atendidos;1
+MT;Barra do Bugres;Serviços prestados;1
+MT;Barra do Bugres;Clientes atendidos;1
+BA;Madre de Deus;Serviços prestados;4
+BA;Madre de Deus;Clientes atendidos;1
+MG;Piumhi;Serviços prestados;22
+MG;Piumhi;Clientes atendidos;7
+RS;Porto Mauá;Serviços prestados;1
+RS;Porto Mauá;Clientes atendidos;1
+MG;São José da Lapa;Serviços prestados;1
+MG;São José da Lapa;Clientes atendidos;1
+SP;Tupi Paulista;Serviços prestados;1
+SP;Tupi Paulista;Clientes atendidos;1
+CE;Monsenhor Tabosa;Serviços prestados;14
+CE;Monsenhor Tabosa;Clientes atendidos;4
+CE;Deputado Irapuan Pinheiro;Serviços prestados;1
+CE;Deputado Irapuan Pinheiro;Clientes atendidos;1
+PR;Coronel Vivida;Serviços prestados;2
+PR;Coronel Vivida;Clientes atendidos;1
+SP;São João de Iracema;Serviços prestados;1
+SP;São João de Iracema;Clientes atendidos;1
+PR;Assaí;Serviços prestados;1
+PR;Assaí;Clientes atendidos;1
+PR;Cambé;Serviços prestados;16
+PR;Cambé;Clientes atendidos;5
+MG;Goianá;Serviços prestados;1
+MG;Goianá;Clientes atendidos;1
+PI;Buriti dos Lopes;Serviços prestados;4
+PI;Buriti dos Lopes;Clientes atendidos;1
+RN;Pedro Avelino;Serviços prestados;1
+RN;Pedro Avelino;Clientes atendidos;1
+PI;Riacho Frio;Serviços prestados;7
+PI;Riacho Frio;Clientes atendidos;2
+MG;Patrocínio do Muriaé;Serviços prestados;3
+MG;Patrocínio do Muriaé;Clientes atendidos;1
+BA;Santaluz;Serviços prestados;1
+BA;Santaluz;Clientes atendidos;1
+PR;Alvorada do Sul;Serviços prestados;7
+PR;Alvorada do Sul;Clientes atendidos;2
+PB;Fagundes;Serviços prestados;1
+PB;Fagundes;Clientes atendidos;1
+PR;Salto do Lontra;Serviços prestados;1
+PR;Salto do Lontra;Clientes atendidos;1
+PA;Conceição do Araguaia;Serviços prestados;1
+PA;Conceição do Araguaia;Clientes atendidos;1
+AL;Girau do Ponciano;Serviços prestados;1
+AL;Girau do Ponciano;Clientes atendidos;1
+SC;Arabutã;Serviços prestados;1
+SC;Arabutã;Clientes atendidos;1
+MG;São Gonçalo do Abaeté;Serviços prestados;1
+MG;São Gonçalo do Abaeté;Clientes atendidos;1
+RN;Santo Antônio;Serviços prestados;1
+RN;Santo Antônio;Clientes atendidos;1
+SC;Jupiá;Serviços prestados;1
+SC;Jupiá;Clientes atendidos;1
+PA;Melgaço;Serviços prestados;1
+PA;Melgaço;Clientes atendidos;1
+SC;Apiúna;Serviços prestados;5
+SC;Apiúna;Clientes atendidos;1
+MG;Congonhal;Serviços prestados;1
+MG;Congonhal;Clientes atendidos;1
+MT;Novo São Joaquim;Serviços prestados;3
+MT;Novo São Joaquim;Clientes atendidos;1
+PI;Esperantina;Serviços prestados;5
+PI;Esperantina;Clientes atendidos;1
+BA;Prado;Serviços prestados;1
+BA;Prado;Clientes atendidos;1
+PR;Santo Antônio do Caiuá;Serviços prestados;10
+PR;Santo Antônio do Caiuá;Clientes atendidos;3
+MG;São Sebastião do Rio Preto;Serviços prestados;3
+MG;São Sebastião do Rio Preto;Clientes atendidos;1
+PB;Nazarezinho;Serviços prestados;8
+PB;Nazarezinho;Clientes atendidos;2
+MG;Santa Cruz do Escalvado;Serviços prestados;1
+MG;Santa Cruz do Escalvado;Clientes atendidos;1
+SE;Tomar do Geru;Serviços prestados;1
+SE;Tomar do Geru;Clientes atendidos;1
+SC;Camboriú;Serviços prestados;1
+SC;Camboriú;Clientes atendidos;1
+SC;Itajaí;Serviços prestados;449
+SC;Itajaí;Clientes atendidos;149
+PR;Marilena;Serviços prestados;2
+PR;Marilena;Clientes atendidos;1
+MG;Mantena;Serviços prestados;1
+MG;Mantena;Clientes atendidos;1
+MT;Cocalinho;Serviços prestados;1
+MT;Cocalinho;Clientes atendidos;1
+BA;Abaíra;Serviços prestados;1
+BA;Abaíra;Clientes atendidos;1
+RS;São Vicente do Sul;Serviços prestados;1
+RS;São Vicente do Sul;Clientes atendidos;1
+PE;Ribeirão;Serviços prestados;1
+PE;Ribeirão;Clientes atendidos;1
+BA;Formosa do Rio Preto;Serviços prestados;5
+BA;Formosa do Rio Preto;Clientes atendidos;1
+SP;Álvares Machado;Serviços prestados;1
+SP;Álvares Machado;Clientes atendidos;1
+BA;Baianópolis;Serviços prestados;12
+BA;Baianópolis;Clientes atendidos;4
+PE;Toritama;Serviços prestados;1
+PE;Toritama;Clientes atendidos;1
+PR;Santa Mariana;Serviços prestados;1
+PR;Santa Mariana;Clientes atendidos;1
+PR;Goioerê;Serviços prestados;1
+PR;Goioerê;Clientes atendidos;1
+MG;Santa Cruz de Salinas;Serviços prestados;1
+MG;Santa Cruz de Salinas;Clientes atendidos;1
+PA;Pacajá;Serviços prestados;1
+PA;Pacajá;Clientes atendidos;1
+PA;Nova Ipixuna;Serviços prestados;17
+PA;Nova Ipixuna;Clientes atendidos;5
+MG;Arceburgo;Serviços prestados;7
+MG;Arceburgo;Clientes atendidos;2
+SP;Tarabai;Serviços prestados;4
+SP;Tarabai;Clientes atendidos;1
+BA;Pedro Alexandre;Serviços prestados;2
+BA;Pedro Alexandre;Clientes atendidos;1
+PE;Paulista;Serviços prestados;9
+PE;Paulista;Clientes atendidos;3
+RS;Rondinha;Serviços prestados;13
+RS;Rondinha;Clientes atendidos;4
+MG;Pedro Teixeira;Serviços prestados;2
+MG;Pedro Teixeira;Clientes atendidos;1
+SP;Palmeira d'Oeste;Serviços prestados;3
+SP;Palmeira d'Oeste;Clientes atendidos;1
+MG;Presidente Bernardes;Serviços prestados;1
+MG;Presidente Bernardes;Clientes atendidos;1
+MG;São José do Divino;Serviços prestados;3
+MG;São José do Divino;Clientes atendidos;1
+MA;Tutóia;Serviços prestados;1
+MA;Tutóia;Clientes atendidos;1
+SE;Porto da Folha;Serviços prestados;3
+SE;Porto da Folha;Clientes atendidos;1
+PI;Regeneração;Serviços prestados;2
+PI;Regeneração;Clientes atendidos;1
+BA;Baixa Grande;Serviços prestados;1
+BA;Baixa Grande;Clientes atendidos;1
+SP;Sumaré;Serviços prestados;1
+SP;Sumaré;Clientes atendidos;1
+PE;Santa Terezinha;Serviços prestados;10
+PE;Santa Terezinha;Clientes atendidos;3
+MG;Nova Porteirinha;Serviços prestados;1
+MG;Nova Porteirinha;Clientes atendidos;1
+AL;Craíbas;Serviços prestados;1
+AL;Craíbas;Clientes atendidos;1
+PR;Bom Sucesso;Serviços prestados;1
+PR;Bom Sucesso;Clientes atendidos;1
+MS;Aral Moreira;Serviços prestados;1
+MS;Aral Moreira;Clientes atendidos;1
+RS;São José do Inhacorá;Serviços prestados;3
+RS;São José do Inhacorá;Clientes atendidos;1
+RO;Pimenta Bueno;Serviços prestados;30
+RO;Pimenta Bueno;Clientes atendidos;10
+PR;Antônio Olinto;Serviços prestados;1
+PR;Antônio Olinto;Clientes atendidos;1
+GO;Arenópolis;Serviços prestados;2
+GO;Arenópolis;Clientes atendidos;1
+MG;Pedrinópolis;Serviços prestados;1
+MG;Pedrinópolis;Clientes atendidos;1
+MT;Paranatinga;Serviços prestados;2
+MT;Paranatinga;Clientes atendidos;1
+PI;Betânia do Piauí;Serviços prestados;1
+PI;Betânia do Piauí;Clientes atendidos;1
+GO;Formosa;Serviços prestados;1
+GO;Formosa;Clientes atendidos;1
+CE;Jaguaretama;Serviços prestados;1
+CE;Jaguaretama;Clientes atendidos;1
+RJ;Barra Mansa;Serviços prestados;1
+RJ;Barra Mansa;Clientes atendidos;1
+PE;Tamandaré;Serviços prestados;8
+PE;Tamandaré;Clientes atendidos;2
+PR;Altamira do Paraná;Serviços prestados;1
+PR;Altamira do Paraná;Clientes atendidos;1
+PB;Várzea;Serviços prestados;1
+PB;Várzea;Clientes atendidos;1
+SP;Jeriquara;Serviços prestados;8
+SP;Jeriquara;Clientes atendidos;2
+MT;Canarana;Serviços prestados;169
+MT;Canarana;Clientes atendidos;56
+MG;Mendes Pimentel;Serviços prestados;1
+MG;Mendes Pimentel;Clientes atendidos;1
+PI;Campo Alegre do Fidalgo;Serviços prestados;1
+PI;Campo Alegre do Fidalgo;Clientes atendidos;1
+RJ;Rio de Janeiro;Serviços prestados;1
+RJ;Rio de Janeiro;Clientes atendidos;1
+SP;Santana da Ponte Pensa;Serviços prestados;1
+SP;Santana da Ponte Pensa;Clientes atendidos;1
+SP;Amparo;Serviços prestados;1
+SP;Amparo;Clientes atendidos;1
+PI;Boa Hora;Serviços prestados;1
+PI;Boa Hora;Clientes atendidos;1
+PB;Conceição;Serviços prestados;1
+PB;Conceição;Clientes atendidos;1
+PB;Pombal;Serviços prestados;1
+PB;Pombal;Clientes atendidos;1
+CE;Quixelô;Serviços prestados;2
+CE;Quixelô;Clientes atendidos;1
+PA;Monte Alegre;Serviços prestados;7
+PA;Monte Alegre;Clientes atendidos;2
+RN;Venha-Ver;Serviços prestados;3
+RN;Venha-Ver;Clientes atendidos;1
+RS;Lavras do Sul;Serviços prestados;1
+RS;Lavras do Sul;Clientes atendidos;1
+SP;São Caetano do Sul;Serviços prestados;1
+SP;São Caetano do Sul;Clientes atendidos;1
+GO;Caldazinha;Serviços prestados;1
+GO;Caldazinha;Clientes atendidos;1
+RN;Santa Cruz;Serviços prestados;1
+RN;Santa Cruz;Clientes atendidos;1
+RS;São Miguel das Missões;Serviços prestados;1
+RS;São Miguel das Missões;Clientes atendidos;1
+RS;Nova Candelária;Serviços prestados;1
+RS;Nova Candelária;Clientes atendidos;1
+SP;Turiúba;Serviços prestados;1
+SP;Turiúba;Clientes atendidos;1
+GO;Cavalcante;Serviços prestados;22
+GO;Cavalcante;Clientes atendidos;7
+MG;Queluzito;Serviços prestados;1
+MG;Queluzito;Clientes atendidos;1
+PB;Igaracy;Serviços prestados;1
+PB;Igaracy;Clientes atendidos;1
+SC;Palmitos;Serviços prestados;2
+SC;Palmitos;Clientes atendidos;1
+SC;Palhoça;Serviços prestados;6
+SC;Palhoça;Clientes atendidos;2
+CE;Várzea Alegre;Serviços prestados;1
+CE;Várzea Alegre;Clientes atendidos;1
+PA;Brasil Novo;Serviços prestados;1
+PA;Brasil Novo;Clientes atendidos;1
+AM;Nova Olinda do Norte;Serviços prestados;1
+AM;Nova Olinda do Norte;Clientes atendidos;1
+MT;Nova Maringá;Serviços prestados;1
+MT;Nova Maringá;Clientes atendidos;1
+PI;Santa Cruz do Piauí;Serviços prestados;1
+PI;Santa Cruz do Piauí;Clientes atendidos;1
+SC;Agrolândia;Serviços prestados;16
+SC;Agrolândia;Clientes atendidos;5
+RN;José da Penha;Serviços prestados;5
+RN;José da Penha;Clientes atendidos;1
+SP;Jaú;Serviços prestados;6
+SP;Jaú;Clientes atendidos;2
+PE;Quixaba;Serviços prestados;1
+PE;Quixaba;Clientes atendidos;1
+AL;Porto Calvo;Serviços prestados;1
+AL;Porto Calvo;Clientes atendidos;1
+PA;Nova Timboteua;Serviços prestados;3
+PA;Nova Timboteua;Clientes atendidos;1
+BA;Macarani;Serviços prestados;7
+BA;Macarani;Clientes atendidos;2
+AL;São Sebastião;Serviços prestados;1
+AL;São Sebastião;Clientes atendidos;1
+MG;Carmo do Rio Claro;Serviços prestados;2
+MG;Carmo do Rio Claro;Clientes atendidos;1
+PR;Lupionópolis;Serviços prestados;1
+PR;Lupionópolis;Clientes atendidos;1
+BA;Guaratinga;Serviços prestados;1
+BA;Guaratinga;Clientes atendidos;1
+RS;Ibirapuitã;Serviços prestados;10
+RS;Ibirapuitã;Clientes atendidos;3
+MG;Lagoa dos Patos;Serviços prestados;4
+MG;Lagoa dos Patos;Clientes atendidos;1
+BA;Piatã;Serviços prestados;5
+BA;Piatã;Clientes atendidos;1
+SC;Lontras;Serviços prestados;26
+SC;Lontras;Clientes atendidos;8
+MA;Capinzal do Norte;Serviços prestados;1
+MA;Capinzal do Norte;Clientes atendidos;1
+MG;Romaria;Serviços prestados;1
+MG;Romaria;Clientes atendidos;1
+SP;Ribeirão Pires;Serviços prestados;1
+SP;Ribeirão Pires;Clientes atendidos;1
+GO;Guarinos;Serviços prestados;1
+GO;Guarinos;Clientes atendidos;1
+RS;Fortaleza dos Valos;Serviços prestados;2
+RS;Fortaleza dos Valos;Clientes atendidos;1
+PR;Santa Fé;Serviços prestados;13
+PR;Santa Fé;Clientes atendidos;4
+SP;Fernando Prestes;Serviços prestados;3
+SP;Fernando Prestes;Clientes atendidos;1
+PR;Mandaguari;Serviços prestados;2
+PR;Mandaguari;Clientes atendidos;1
+CE;Uruoca;Serviços prestados;3
+CE;Uruoca;Clientes atendidos;1
+SC;Braço do Trombudo;Serviços prestados;1
+SC;Braço do Trombudo;Clientes atendidos;1
+PB;Aguiar;Serviços prestados;2
+PB;Aguiar;Clientes atendidos;1
+PR;Tibagi;Serviços prestados;1
+PR;Tibagi;Clientes atendidos;1
+PR;Pitanga;Serviços prestados;3
+PR;Pitanga;Clientes atendidos;1
+PA;Acará;Serviços prestados;1
+PA;Acará;Clientes atendidos;1
+SP;Mirandópolis;Serviços prestados;9
+SP;Mirandópolis;Clientes atendidos;3
+PE;Calumbi;Serviços prestados;2
+PE;Calumbi;Clientes atendidos;1
+RS;Santo Cristo;Serviços prestados;1
+RS;Santo Cristo;Clientes atendidos;1
+RO;Castanheiras;Serviços prestados;1
+RO;Castanheiras;Clientes atendidos;1
+RN;Taipu;Serviços prestados;1
+RN;Taipu;Clientes atendidos;1
+PB;Santa Inês;Serviços prestados;2
+PB;Santa Inês;Clientes atendidos;1
+RN;Montanhas;Serviços prestados;2
+RN;Montanhas;Clientes atendidos;1
+SP;Torrinha;Serviços prestados;1
+SP;Torrinha;Clientes atendidos;1
+RS;Tupanci do Sul;Serviços prestados;1
+RS;Tupanci do Sul;Clientes atendidos;1
+CE;Jaguaruana;Serviços prestados;1
+CE;Jaguaruana;Clientes atendidos;1
+SC;São Joaquim;Serviços prestados;2
+SC;São Joaquim;Clientes atendidos;1
+MA;Centro Novo do Maranhão;Serviços prestados;1
+MA;Centro Novo do Maranhão;Clientes atendidos;1
+SC;Blumenau;Serviços prestados;1
+SC;Blumenau;Clientes atendidos;1
+SC;São Carlos;Serviços prestados;2
+SC;São Carlos;Clientes atendidos;1
+PR;Bom Jesus do Sul;Serviços prestados;1
+PR;Bom Jesus do Sul;Clientes atendidos;1
+PI;São Miguel do Fidalgo;Serviços prestados;1
+PI;São Miguel do Fidalgo;Clientes atendidos;1
+MA;Araioses;Serviços prestados;1
+MA;Araioses;Clientes atendidos;1
+PE;Limoeiro;Serviços prestados;18
+PE;Limoeiro;Clientes atendidos;6
+MG;Alvinópolis;Serviços prestados;2
+MG;Alvinópolis;Clientes atendidos;1
+TO;Centenário;Serviços prestados;7
+TO;Centenário;Clientes atendidos;2
+PI;Morro do Chapéu do Piauí;Serviços prestados;1
+PI;Morro do Chapéu do Piauí;Clientes atendidos;1
+PR;Palmeira;Serviços prestados;1
+PR;Palmeira;Clientes atendidos;1
+SP;Pirapora do Bom Jesus;Serviços prestados;1
+SP;Pirapora do Bom Jesus;Clientes atendidos;1
+SC;Xanxerê;Serviços prestados;18
+SC;Xanxerê;Clientes atendidos;6
+MA;Feira Nova do Maranhão;Serviços prestados;3
+MA;Feira Nova do Maranhão;Clientes atendidos;1
+SP;Neves Paulista;Serviços prestados;1
+SP;Neves Paulista;Clientes atendidos;1
+MG;Ladainha;Serviços prestados;1
+MG;Ladainha;Clientes atendidos;1
+RS;São Sebastião do Caí;Serviços prestados;1
+RS;São Sebastião do Caí;Clientes atendidos;1
+PR;Nova Aurora;Serviços prestados;2
+PR;Nova Aurora;Clientes atendidos;1
+RS;Sananduva;Serviços prestados;1
+RS;Sananduva;Clientes atendidos;1
+PR;Presidente Castelo Branco;Serviços prestados;1
+PR;Presidente Castelo Branco;Clientes atendidos;1
+PE;Taquaritinga do Norte;Serviços prestados;2
+PE;Taquaritinga do Norte;Clientes atendidos;1
+MG;Amparo do Serra;Serviços prestados;10
+MG;Amparo do Serra;Clientes atendidos;3
+SP;Pirapozinho;Serviços prestados;1
+SP;Pirapozinho;Clientes atendidos;1
+PR;Paraíso do Norte;Serviços prestados;1
+PR;Paraíso do Norte;Clientes atendidos;1
+SC;Canelinha;Serviços prestados;1
+SC;Canelinha;Clientes atendidos;1
+PR;Terra Rica;Serviços prestados;1
+PR;Terra Rica;Clientes atendidos;1
+BA;Pindaí;Serviços prestados;2
+BA;Pindaí;Clientes atendidos;1
+SC;Treviso;Serviços prestados;1
+SC;Treviso;Clientes atendidos;1
+AL;Boca da Mata;Serviços prestados;4
+AL;Boca da Mata;Clientes atendidos;1
+SP;Paraguaçu Paulista;Serviços prestados;3
+SP;Paraguaçu Paulista;Clientes atendidos;1
+RN;Grossos;Serviços prestados;1
+RN;Grossos;Clientes atendidos;1
+SP;Cristais Paulista;Serviços prestados;1
+SP;Cristais Paulista;Clientes atendidos;1
+CE;Marco;Serviços prestados;24
+CE;Marco;Clientes atendidos;8
+SP;Monteiro Lobato;Serviços prestados;1
+SP;Monteiro Lobato;Clientes atendidos;1
+MG;Ijaci;Serviços prestados;4
+MG;Ijaci;Clientes atendidos;1
+MA;Pio XII;Serviços prestados;1
+MA;Pio XII;Clientes atendidos;1
+GO;Palmelo;Serviços prestados;1
+GO;Palmelo;Clientes atendidos;1
+SP;Ipeúna;Serviços prestados;3
+SP;Ipeúna;Clientes atendidos;1
+AL;São Miguel dos Milagres;Serviços prestados;1
+AL;São Miguel dos Milagres;Clientes atendidos;1
+GO;Nova Crixás;Serviços prestados;15
+GO;Nova Crixás;Clientes atendidos;5
+MG;Descoberto;Serviços prestados;1
+MG;Descoberto;Clientes atendidos;1
+CE;Milhã;Serviços prestados;1
+CE;Milhã;Clientes atendidos;1
+PB;Barra de Santa Rosa;Serviços prestados;1
+PB;Barra de Santa Rosa;Clientes atendidos;1
+MT;Peixoto de Azevedo;Serviços prestados;1
+MT;Peixoto de Azevedo;Clientes atendidos;1
+GO;Fazenda Nova;Serviços prestados;2
+GO;Fazenda Nova;Clientes atendidos;1
+MG;São Sebastião da Vargem Alegre;Serviços prestados;14
+MG;São Sebastião da Vargem Alegre;Clientes atendidos;4
+RN;Parelhas;Serviços prestados;1
+RN;Parelhas;Clientes atendidos;1
+BA;Mansidão;Serviços prestados;1
+BA;Mansidão;Clientes atendidos;1
+RN;Guamaré;Serviços prestados;1
+RN;Guamaré;Clientes atendidos;1
+SP;São Pedro do Turvo;Serviços prestados;27
+SP;São Pedro do Turvo;Clientes atendidos;9
+SE;Nossa Senhora do Socorro;Serviços prestados;1
+SE;Nossa Senhora do Socorro;Clientes atendidos;1
+RJ;Três Rios;Serviços prestados;1
+RJ;Três Rios;Clientes atendidos;1
+PR;Colorado;Serviços prestados;1
+PR;Colorado;Clientes atendidos;1
+PB;Itapororoca;Serviços prestados;1
+PB;Itapororoca;Clientes atendidos;1
+GO;Montes Claros de Goiás;Serviços prestados;7
+GO;Montes Claros de Goiás;Clientes atendidos;2
+BA;Érico Cardoso;Serviços prestados;7
+BA;Érico Cardoso;Clientes atendidos;2
+SP;Itatinga;Serviços prestados;3
+SP;Itatinga;Clientes atendidos;1
+PR;Roncador;Serviços prestados;234
+PR;Roncador;Clientes atendidos;78
+SP;Areiópolis;Serviços prestados;11
+SP;Areiópolis;Clientes atendidos;3
+SP;Cidade Inexistente;Serviços prestados;12

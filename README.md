@@ -160,9 +160,26 @@ Mac).
 | Quero... | Faça |
 |---|---|
 | Abrir ou fechar | veja [Iniciar e encerrar](#iniciar-e-encerrar) |
-| Atualizar | nada: ele procura versão nova ao abrir. Se a atualização falhar, a versão anterior é restaurada |
+| Atualizar | nada: ele procura versão nova ao abrir. Para fazer na hora, veja [Atualizar agora](#atualizar-agora) |
 | Reparar | rode a linha de instalação de novo |
 | Desinstalar | veja [Desinstalar e liberar espaço](#-desinstalar-e-liberar-espaço) |
+
+### Atualizar agora
+
+Não é preciso desinstalar. Encerre o mapabr e rode a linha de instalação outra vez: ela troca os
+arquivos do programa pela versão mais recente, reaproveita o Python e as dependências já baixados
+(só busca o que mudou nelas) e mantém seus logos, fontes, dados, presets e temas. Se algo falhar, a
+versão anterior é restaurada. Ao terminar, o programa abre sozinho.
+
+```powershell
+# Windows (PowerShell)
+irm https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.ps1 | iex
+```
+
+```bash
+# Mac (Terminal)
+curl -fsSL https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.sh | bash
+```
 
 <p align="right"><a href="#topo">⬆️ Voltar ao topo</a></p>
 
@@ -185,9 +202,12 @@ Os controles ficam na barra lateral, de cima para baixo:
    | Geral | formato (16:9, 1:1 ou 4:5), com ou sem fundo |
    | Bolhas | escala, multiplicador, raio mínimo e máximo, opacidade, borda, valor mínimo |
    | Logo | imagem, canto e altura |
-   | Card | título, subtítulo, soma do indicador e legenda da soma |
-   | Gráfico por UF | lado, quantidade de cidades ou soma, rótulos de dados |
+   | Card | título, subtítulo, número (quantidade de cidades ou soma do indicador) e legenda |
+   | Gráfico por UF | lado, quantidade de cidades ou soma, título, siglas das UFs, rótulos de dados |
    | Fonte | fonte do sistema ou uma enviada por você |
+
+   Cada texto tem sua caixa **Mostrar…**: desmarque para ocultar, sem precisar apagar o que escreveu.
+   Com o título do gráfico em branco, ele usa o automático (*Cidades por UF* ou *Total por UF*).
 
 6. **Confira as cidades** na tabela abaixo do mapa.
 7. Clique em **Baixar SVG**.
@@ -204,6 +224,11 @@ Os controles ficam na barra lateral, de cima para baixo:
 | Tamanho fixo | só presença ou ausência |
 
 Quando todos os valores são iguais, as bolhas usam automaticamente o raio mínimo.
+
+**Para o card e o gráfico baterem**, use a mesma medida nos dois. Em **Quantidade de cidades**, o
+número do card é o total das barras: as cidades desenhadas no mapa, respeitando os filtros e o valor
+mínimo. Linhas que caem no mesmo município contam uma vez, e cidades fora do mapa não contam. Em
+**Soma do indicador**, o card soma o indicador inteiro, inclusive o de cidades fora do mapa.
 
 O SVG abre no navegador, no Figma, no Illustrator e no Inkscape, com camadas nomeadas (`fundo`,
 `logo`, `card`, `grafico`, `estados`, `bolhas`). Para deixá-lo transparente, desmarque

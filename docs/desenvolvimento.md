@@ -48,6 +48,8 @@ uv run python dev/scripts/build_geo.py <PASTA>    # base geográfica em assets/g
 - O botão de encerrar sai com código 0, para `run.ps1` fechar sem acusar erro.
 - Linhas cuja cidade é um texto de "não informada" são removidas na leitura (`SEM_CIDADE`, em
   `mapabr/data.py`).
+- Em "cidades", card e gráfico contam os mesmos pontos desenhados.
+- Cada texto do card e do gráfico tem uma opção própria para ocultar.
 
 ## Estrutura
 

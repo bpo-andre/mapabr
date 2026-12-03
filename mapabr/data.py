@@ -12,6 +12,8 @@ from .paths import RAIZ, ler_json, pasta_usuario
 COLUNAS = ("uf", "cidade", "nome_indicador", "indicador")
 EXTENSOES = (".csv", ".xlsx", ".xlsm")
 LINHAS_ATE_CABECALHO = 100
+# textos que sistemas de origem gravam no lugar da cidade quando ela falta (já normalizados)
+SEM_CIDADE = ("cidade nao informada", "nao informada", "nao informado")
 
 
 @dataclass
@@ -78,6 +80,9 @@ def _ler_dados(matriz, posicao, indices, planilha) -> Tabela:
         if not any(_texto(v) for v in bruto.values()):
             continue
         r = {c: _texto(bruto.get(c)) for c in (*COLUNAS, "codigo_ibge")}
+        if normalizar(r["cidade"]).startswith(SEM_CIDADE):
+            erros.append(f"{onde} {n}: removida, cidade não informada")
+            continue
         vazias = [c for c in COLUNAS if not r[c]]
         if vazias:
             erros.append(f"{onde} {n}: ignorada, sem {', '.join(vazias)}")

@@ -1,0 +1,5 @@
+{
+  "nome": "Laranja Rebrand",
+  "claro": {"fundo": "#ffffff", "mapa": "#e8e9ed", "divisa": "#ffffff", "bolha": "#ff7200", "borda_bolha": "#ffffff", "barra": "#ff7200", "card": "#f4f5f7", "texto": "#0e0f12", "texto_suave": "#62666f", "destaque": "#ff7200"},
+  "escuro": {"fundo": "#0e0f12", "mapa": "#1d2026", "divisa": "#3a3e48", "bolha": "#ff7200", "borda_bolha": "#0e0f12", "barra": "#ff7200", "card": "#17191e", "texto": "#ffffff", "texto_suave": "#a2a6b0", "destaque": "#ff7200"}
+}

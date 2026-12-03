@@ -1,0 +1,5 @@
+{
+  "nome": "Azul Rebrand",
+  "claro": {"fundo": "#ffffff", "mapa": "#e8e9ed", "divisa": "#ffffff", "bolha": "#3e63ff", "borda_bolha": "#ffffff", "barra": "#3e63ff", "card": "#f4f5f7", "texto": "#0e0f12", "texto_suave": "#62666f", "destaque": "#3e63ff"},
+  "escuro": {"fundo": "#0e0f12", "mapa": "#1d2026", "divisa": "#3a3e48", "bolha": "#3e63ff", "borda_bolha": "#0e0f12", "barra": "#3e63ff", "card": "#17191e", "texto": "#ffffff", "texto_suave": "#a2a6b0", "destaque": "#3e63ff"}
+}

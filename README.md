@@ -57,6 +57,11 @@ download deles).
 > ([Windows](install.ps1) · [Mac](install.sh)). Copie a linha somente desta página. **Se houver alerta,
 > não desative o antivírus:** pare e fale com a equipe de TI, informando a mensagem exibida.
 
+A linha instala a **última versão publicada**. Para escolher outra, veja [Versões](#versões).
+
+> [!NOTE]
+> **Mac:** o mapabr ainda não foi testado em um Mac real. Quem instalar no Mac fará o primeiro teste.
+
 <p align="right"><a href="#topo">⬆️ Voltar ao topo</a></p>
 
 ## 💻 Uso local e responsabilidade
@@ -101,6 +106,27 @@ vez.
 
 3. Aguarde as 4 etapas. A terceira pode demorar alguns minutos.
 4. O mapabr abre no navegador, e o atalho **Mapas Brasil** fica na área de trabalho.
+
+### Versões
+
+- **Qual estou usando?** O número aparece no alto da barra lateral, como *mapabr versão 1.0.0*.
+- **Quais existem?** Veja a [lista de versões](https://github.com/bpo-andre/mapabr/releases), com as
+  mudanças de cada uma.
+- **Última versão:** é o que a linha de instalação normal instala, e o programa a acompanha sozinho.
+- **Uma versão específica:** use a linha abaixo, trocando o número.
+
+  ```powershell
+  # Windows (PowerShell)
+  $env:MAPABR_VERSAO='1.0.0'; irm https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.ps1 | iex
+  ```
+
+  ```bash
+  # Mac (Terminal)
+  curl -LsSf https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.sh | MAPABR_VERSAO=1.0.0 bash
+  ```
+
+Uma versão escolhida assim fica **fixada**: o programa não a troca sozinho, e a barra lateral avisa.
+Para voltar a acompanhar a última, rode a linha de instalação normal.
 
 ### Máquina limpa ou já com Python
 
@@ -172,14 +198,14 @@ Mac).
 | Quero... | Faça |
 |---|---|
 | Abrir ou fechar | veja [Iniciar e encerrar](#iniciar-e-encerrar) |
-| Atualizar | nada: ele procura versão nova ao abrir. Para fazer na hora, veja [Atualizar agora](#atualizar-agora) |
+| Atualizar | nada: ao abrir, ele procura a última [versão](#versões) publicada. Para fazer na hora, veja [Atualizar agora](#atualizar-agora) |
 | Reparar | rode a linha de instalação de novo |
 | Desinstalar | veja [Desinstalar e liberar espaço](#-desinstalar-e-liberar-espaço) |
 
 ### Atualizar agora
 
 Não é preciso desinstalar. Encerre o mapabr e rode a linha de instalação outra vez: ela troca os
-arquivos do programa pela versão mais recente, reaproveita o Python e as dependências já baixados
+arquivos do programa pela última versão publicada, reaproveita o Python e as dependências já baixados
 (só busca o que mudou nelas) e mantém seus logos, fontes, dados, presets e temas. Se algo falhar, a
 versão anterior é restaurada. Ao terminar, o programa abre sozinho.
 

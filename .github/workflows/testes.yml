@@ -5,10 +5,10 @@ on:
     branches: ['preparo/**']
   workflow_dispatch:
     inputs:
-      publicada:
-        description: Testar tambem a linha de instalacao contra a release publicada
-        type: boolean
-        default: false
+      tag:
+        description: Release cujas linhas de instalacao serao testadas (ex. v1.0.1 ou v1.0.1-previa)
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -28,8 +28,8 @@ jobs:
         timeout-minutes: 20
 
   publicada:
-    name: release publicada (${{ matrix.shell }})
-    if: ${{ inputs.publicada }}
+    name: linhas da release (${{ matrix.shell }})
+    if: ${{ inputs.tag }}
     runs-on: windows-latest
     strategy:
       fail-fast: false
@@ -42,26 +42,30 @@ jobs:
       MAPABR_DIR: ${{ github.workspace }}\inst
       MAPABR_DESKTOP: ${{ github.workspace }}\mesa
       MAPABR_SEM_ABRIR: '1'
+      TAG: ${{ inputs.tag }}
+      RELEASES: https://github.com/${{ github.repository }}/releases
     steps:
       - uses: actions/checkout@v5
-      # maquina descartavel: aqui a linha e a mesma que o usuario cola
-      - name: instalar a ultima release
+      # maquina descartavel: aqui as linhas sao as mesmas que o usuario cola
+      - name: instalar a versao fixa
         run: |
           New-Item -ItemType Directory -Force $env:MAPABR_DESKTOP | Out-Null
-          irm https://raw.githubusercontent.com/${{ github.repository }}/main/install.ps1 | iex
-          ./.github/scripts/conferir.ps1 -Fixada:$false
-      - name: instalar uma versao especifica
+          irm "$env:RELEASES/download/$env:TAG/install-fixo.ps1" | iex
+          $sufixo = if ($env:TAG -like '*-previa') { '-previa' } else { '' }
+          ./.github/scripts/conferir.ps1 -Fixada:$true -Sufixo $sufixo
+          if ((Get-Content "$env:MAPABR_DIR\app\.versao") -ne $env:TAG) { throw 'instalou outra versao' }
+      - name: instalar a ultima versao
         run: |
-          $env:MAPABR_VERSAO = (Get-Content "$env:MAPABR_DIR\app\.versao")
-          irm https://raw.githubusercontent.com/${{ github.repository }}/main/install.ps1 | iex
-          if ($env:MAPABR_VERSAO) { throw 'a versao pedida continuou no ambiente' }
-          ./.github/scripts/conferir.ps1 -Fixada:$true
+          # um pre-lancamento nao e a "latest": a linha dele e testada pelo proprio link
+          $url = if ($env:TAG -like '*-previa') { "$env:RELEASES/download/$env:TAG/install.ps1" } else { "$env:RELEASES/latest/download/install.ps1" }
+          irm $url | iex
+          ./.github/scripts/conferir.ps1 -Fixada:$false
+          if ($env:TAG -notlike '*-previa' -and (Get-Content "$env:MAPABR_DIR\app\.versao") -ne $env:TAG) { throw 'a ultima nao e a esperada' }
       - name: atualizacao automatica ao abrir
         shell: pwsh
         run: |
           $app = "$env:MAPABR_DIR\app"
           $ultima = Get-Content "$app\.versao"
-          Remove-Item "$app\.fixada"
           Set-Content "$app\.versao" 'v0.0.0'
           ./.github/scripts/abrir.ps1 -App $app -Shell ${{ matrix.shell }}
           if ((Get-Content "$app\.versao") -ne $ultima) { throw 'nao atualizou ao abrir' }

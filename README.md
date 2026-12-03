@@ -203,6 +203,8 @@ Os controles ficam na barra lateral, de cima para baixo:
 | Logarítmica | quando poucas cidades concentram quase tudo |
 | Tamanho fixo | só presença ou ausência |
 
+Quando todos os valores são iguais, as bolhas usam automaticamente o raio mínimo.
+
 O SVG abre no navegador, no Figma, no Illustrator e no Inkscape, com camadas nomeadas (`fundo`,
 `logo`, `card`, `grafico`, `estados`, `bolhas`). Para deixá-lo transparente, desmarque
 **Com fundo**.
@@ -233,7 +235,8 @@ Uma linha por cidade e indicador:
 
 ### Seus próprios catálogos
 
-O programa vem com um catálogo de exemplo. Para ter os seus conjuntos e versões no seletor, crie esta
+O programa vem com o catálogo **atendimento → Cidades atendidas** (presença por cidade, sem
+volumes) e um de exemplo, com dados fictícios. Para ter os seus conjuntos e versões no seletor, crie esta
 estrutura dentro de `dados/`, na [pasta local](#-logos-fontes-cores-e-presets):
 
 ```

@@ -8,6 +8,13 @@
     $app = Join-Path $raiz 'app'
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ('mapabr-' + [guid]::NewGuid())
     New-Item -ItemType Directory -Force $raiz, $tmp | Out-Null
+    # A linha de instalacao roda na janela do usuario: guarda o que sera alterado para devolver no fim.
+    $anterior = @{}
+    foreach ($nome in 'Path', 'PYTHONPATH', 'PYTHONHOME', 'VIRTUAL_ENV', 'UV_PROJECT_ENVIRONMENT', 'UV_PYTHON',
+        'UV_PYTHON_INSTALL_DIR', 'UV_CACHE_DIR', 'UV_PYTHON_PREFERENCE', 'UV_PYTHON_INSTALL_BIN',
+        'UV_PYTHON_INSTALL_REGISTRY', 'UV_UNMANAGED_INSTALL') {
+        $anterior[$nome] = [Environment]::GetEnvironmentVariable($nome, 'Process')
+    }
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072
 
@@ -109,6 +116,7 @@
         Write-Host "Confira a internet e tente de novo. Detalhes em $raiz\install.log"
         $global:LASTEXITCODE = 1
     } finally {
+        foreach ($nome in $anterior.Keys) { [Environment]::SetEnvironmentVariable($nome, $anterior[$nome], 'Process') }
         Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
     }
 }

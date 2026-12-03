@@ -41,7 +41,9 @@
         $emUso = Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith("$raiz\", [StringComparison]::OrdinalIgnoreCase) }
         if ($emUso) { throw 'O mapabr esta aberto. Feche a janela dele e rode o desinstalador de novo.' }
 
-        Set-Location ([IO.Path]::GetTempPath())
+        # Sai da pasta que sera apagada; a pasta atual do usuario e devolvida no fim.
+        Push-Location ([IO.Path]::GetTempPath())
+        $saiu = $true
         $atalho = Join-Path $desktop 'Mapas Brasil.lnk'
         if (Test-Path $atalho) {
             $alvo = (New-Object -ComObject WScript.Shell).CreateShortcut($atalho).Arguments
@@ -67,5 +69,7 @@
     } catch {
         Write-Host "ERRO: $($_.Exception.Message)" -ForegroundColor Red
         $global:LASTEXITCODE = 1
+    } finally {
+        if ($saiu) { Pop-Location -ErrorAction SilentlyContinue }
     }
 }

@@ -21,7 +21,7 @@ Excel ou CSV na entrada · bolhas por cidade · temas claro e escuro · Windows 
 - [⚡ Início rápido](#-início-rápido)
 - [💻 Uso local e responsabilidade](#-uso-local-e-responsabilidade)
 - [📦 Instalação](#-instalação)
-  - [Windows](#windows) · [Mac](#mac) · [Máquina limpa ou já com Python](#máquina-limpa-ou-já-com-python) · [No dia a dia](#no-dia-a-dia)
+  - [Windows](#windows) · [Mac](#mac) · [Máquina limpa ou já com Python](#máquina-limpa-ou-já-com-python) · [Iniciar e encerrar](#iniciar-e-encerrar) · [No dia a dia](#no-dia-a-dia)
 - [🚀 Como usar](#-como-usar)
 - [📊 Preparar os dados](#-preparar-os-dados)
   - [Seus próprios catálogos](#seus-próprios-catálogos)
@@ -113,12 +113,46 @@ existam no computador. Tudo fica na pasta do mapabr:
 - Variáveis como `PYTHONPATH` e `VIRTUAL_ENV` são ignoradas pelo mapabr, sem alterar sua configuração.
 - O `instalacao.txt` é gravado na primeira instalação e mostrado pelo desinstalador.
 
+### Iniciar e encerrar
+
+O mapabr tem duas partes: a **janela do terminal**, que é o programa rodando, e a **aba do
+navegador**, que é só a tela.
+
+**Para iniciar**
+
+1. Dê dois cliques no atalho **Mapas Brasil** na área de trabalho. Logo após instalar, ele já abre
+   sozinho.
+2. Aguarde o navegador abrir. O endereço costuma ser `http://localhost:8501`; o terminal mostra o
+   endereço correto.
+
+Sem o atalho, use o terminal:
+
+```powershell
+# Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\mapabr\app\run.ps1"
+```
+
+```bash
+# Mac (Terminal)
+bash ~/mapabr-app/app/run.sh
+```
+
+**Para encerrar**
+
+- Clique na janela do terminal e aperte **Ctrl + C**, ou simplesmente feche a janela. No Mac, use
+  **Control + C** e confirme se o Terminal perguntar.
+
+**Atenção**
+
+- Fechar só a aba do navegador **não encerra** o programa. Para voltar à tela, abra o endereço
+  mostrado no terminal.
+- Abrir o atalho de novo sem encerrar cria uma segunda cópia, em outro endereço.
+
 ### No dia a dia
 
 | Quero... | Faça |
 |---|---|
-| Abrir | dois cliques em **Mapas Brasil** |
-| Fechar | feche a janela do terminal (ela precisa ficar aberta durante o uso) |
+| Abrir ou fechar | veja [Iniciar e encerrar](#iniciar-e-encerrar) |
 | Atualizar | nada: ele procura versão nova ao abrir. Se a atualização falhar, a versão anterior é restaurada |
 | Reparar | rode a linha de instalação de novo |
 | Desinstalar | veja [Desinstalar e liberar espaço](#-desinstalar-e-liberar-espaço) |

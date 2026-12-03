@@ -318,7 +318,7 @@ powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\mapabr\app\uninstall
 Se o arquivo não existir mais (instalação incompleta), use a versão da internet:
 
 ```powershell
-irm https://raw.githubusercontent.com/bpo-andre/mapabr/main/uninstall.ps1 | iex
+iex (irm https://raw.githubusercontent.com/bpo-andre/mapabr/main/uninstall.ps1)
 ```
 
 ### Desinstalar no Mac

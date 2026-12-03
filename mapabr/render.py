@@ -31,11 +31,18 @@ class Opcoes:
     logo_canto: str = "superior_direito"
     logo_altura: int = 70
     card: bool = False
+    mostrar_titulo: bool = True
     titulo: str = "Cidades atendidas"
+    mostrar_subtitulo: bool = True
     subtitulo: str = ""
-    mostrar_soma: bool = True
+    mostrar_soma: bool = True  # o número do card
+    card_valor: str = "cidades"  # cidades | soma
+    mostrar_rotulo_soma: bool = True
     rotulo_soma: str = "Total"
     barras: bool = False
+    mostrar_titulo_barras: bool = True
+    titulo_barras: str = ""  # vazio: título automático conforme a medida
+    barras_siglas: bool = True
     barras_lado: str = "direita"
     barras_metrica: str = "cidades"  # cidades | soma
     barras_rotulos: bool = True
@@ -45,7 +52,8 @@ class Opcoes:
         """Ignora chaves desconhecidas e valores de tipo ou opção inválidos."""
         padrao, validos = cls(), {}
         escolhas = {"formato": FORMATOS, "escala": ESCALAS, "logo_canto": CANTOS,
-                    "barras_lado": ("direita", "esquerda"), "barras_metrica": ("cidades", "soma")}
+                    "barras_lado": ("direita", "esquerda"), "barras_metrica": ("cidades", "soma"),
+                    "card_valor": ("cidades", "soma")}
         for f in fields(cls):
             if f.name not in d:
                 continue
@@ -94,28 +102,37 @@ def _gradiente(identificador, paradas, x1, x2):
             f'x1="{x1:.1f}" y1="0" x2="{x2:.1f}" y2="0">{stops}</linearGradient>')
 
 
+def titulo_automatico_barras(metrica: str) -> str:
+    return "Cidades por UF" if metrica == "cidades" else "Total por UF"
+
+
 def _barras(pontos, op, cores, x, y, w, h):
     totais = {}
     for p in pontos:
         totais[p.uf] = totais.get(p.uf, 0) + (1 if op.barras_metrica == "cidades" else p.valor)
     ordem = sorted(((v, u) for u, v in totais.items()), key=lambda t: (-t[0], t[1]))
-    titulo = "Cidades por UF" if op.barras_metrica == "cidades" else "Total por UF"
-    saida = [_texto(x, y + 18, titulo, 18, cores["texto"], w, 600)]
+    saida, cabecalho = [], 0
+    if op.mostrar_titulo_barras:
+        titulo = op.titulo_barras.strip() or titulo_automatico_barras(op.barras_metrica)
+        saida.append(_texto(x, y + 18, titulo, 18, cores["texto"], w, 600))
+        cabecalho = 34
     if not ordem:
         return saida
-    passo = min((h - 34) / len(ordem), 34)
+    passo = min((h - cabecalho) / len(ordem), 34)
     corpo = min(passo * 0.7, 15)
     rotulo = max(len(formatar(v)) for v, _ in ordem) * corpo * 0.62 + 6 if op.barras_rotulos else 0
-    inicio, maximo = x + 34, max(max(v for v, _ in ordem), 1e-9)
+    margem = 34 if op.barras_siglas else 0
+    inicio, maximo = x + margem, max(max(v for v, _ in ordem), 1e-9)
     preenchimento = quoteattr(cores["barra"])
     if _paradas(cores):
         saida.append(f'<defs>{_gradiente("grad-barras", _paradas(cores), inicio, x + w)}</defs>')
         preenchimento = '"url(#grad-barras)"'
     for i, (valor, uf) in enumerate(ordem):
-        topo = y + 34 + i * passo
-        comprimento = max(valor, 0) / maximo * (w - 34 - rotulo)
+        topo = y + cabecalho + i * passo
+        comprimento = max(valor, 0) / maximo * (w - margem - rotulo)
         base = topo + passo * 0.36 + corpo * 0.35
-        saida.append(_texto(x, base, uf, corpo, cores["texto_suave"]))
+        if op.barras_siglas:
+            saida.append(_texto(x, base, uf, corpo, cores["texto_suave"]))
         saida.append(f'<rect x="{inicio:.1f}" y="{topo:.1f}" width="{comprimento:.1f}" '
                      f'height="{passo * 0.72:.1f}" rx="2" fill={preenchimento}/>')
         if op.barras_rotulos:
@@ -123,22 +140,27 @@ def _barras(pontos, op, cores, x, y, w, h):
     return saida
 
 
-def _card(op, cores, x, y, w, soma):
+def _card(op, cores, x, y, w, numero):
     h = 112
-    largura_soma = min(w * 0.34, 240) if op.mostrar_soma else 0
-    largura_texto = w - 48 - largura_soma
+    largura_numero = min(w * 0.34, 240) if op.mostrar_soma else 0
+    largura_texto = w - 48 - largura_numero
+    titulo = op.titulo if op.mostrar_titulo else ""
+    subtitulo = op.subtitulo if op.mostrar_subtitulo else ""
+    legenda = op.rotulo_soma if op.mostrar_rotulo_soma else ""
     itens = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill={quoteattr(cores["card"])}/>']
-    if op.titulo:
-        itens.append(_texto(x + 24, y + (50 if op.subtitulo else 68), op.titulo, 34,
+    if titulo:
+        itens.append(_texto(x + 24, y + (50 if subtitulo else 68), titulo, 34,
                             cores["texto"], largura_texto, 700))
-    if op.subtitulo:
-        itens.append(_texto(x + 24, y + 84, op.subtitulo, 19, cores["texto_suave"], largura_texto))
+    if subtitulo:
+        itens.append(_texto(x + 24, y + (84 if titulo else 63), subtitulo, 19,
+                            cores["texto_suave"], largura_texto))
     if op.mostrar_soma:
         fim = x + w - 24
-        itens.append(_texto(fim, y + 62, formatar(soma), 40, cores["destaque"],
-                            largura_soma - 16, 700, "end"))
-        itens.append(_texto(fim, y + 88, op.rotulo_soma, 16, cores["texto_suave"],
-                            largura_soma - 16, 400, "end"))
+        itens.append(_texto(fim, y + (62 if legenda else 70), formatar(numero), 40, cores["destaque"],
+                            largura_numero - 16, 700, "end"))
+        if legenda:
+            itens.append(_texto(fim, y + 88, legenda, 16, cores["texto_suave"],
+                                largura_numero - 16, 400, "end"))
     return f'<g id="card">{"".join(itens)}</g>', h
 
 
@@ -156,6 +178,8 @@ def renderizar(pontos, ufs, op: Opcoes, cores: dict, logo: Path | None = None,
         camadas.append(f'<g id="fundo"><rect width="{W}" height="{H}" fill={quoteattr(cores["fundo"])}/></g>')
 
     # Logo: faixa própria no topo ou na base, no canto escolhido.
+    # o card e o gráfico contam exatamente as mesmas cidades desenhadas
+    visiveis = [p for p in pontos if p.uf in ufs and p.valor >= op.valor_minimo]
     com_logo = op.logo and logo is not None
     em_cima = op.logo_canto.startswith("superior")
     a_esquerda = op.logo_canto.endswith("esquerdo")
@@ -177,15 +201,14 @@ def renderizar(pontos, ufs, op: Opcoes, cores: dict, logo: Path | None = None,
         if W > H:
             cw = min(cw, 760)
         soma = total if total is not None else sum(p.valor for p in pontos)
-        card, altura = _card(op, cores, cx, m, cw, soma)
+        numero = len(visiveis) if op.card_valor == "cidades" else soma
+        card, altura = _card(op, cores, cx, m, cw, numero)
         camadas.append(card)
         topo = m + altura + 24
     if com_logo and em_cima:
         topo = max(topo, m + op.logo_altura + 24)
     if com_logo and not em_cima:
         base = H - m - op.logo_altura - 24
-
-    visiveis = [p for p in pontos if p.uf in ufs and p.valor >= op.valor_minimo]
 
     # Gráfico: coluna lateral própria.
     esquerda, direita = m, W - m

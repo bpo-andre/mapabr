@@ -14,7 +14,7 @@ from mapabr import config, data, servidor  # noqa: E402
 from mapabr.match import ESTADOS  # noqa: E402
 from mapabr.paths import pasta_usuario  # noqa: E402
 from mapabr.pipeline import preparar  # noqa: E402
-from mapabr.render import CANTOS, FORMATOS, Opcoes, renderizar  # noqa: E402
+from mapabr.render import CANTOS, FORMATOS, Opcoes, renderizar, titulo_automatico_barras  # noqa: E402
 from mapabr.scale import ESCALAS  # noqa: E402
 
 REGIOES = {"Norte": "AC AM AP PA RO RR TO", "Nordeste": "AL BA CE MA PB PE PI RN SE",
@@ -133,8 +133,11 @@ with st.sidebar:
         inicial = min(max(type(minimo)(o[campo]), minimo), maximo)
         o[campo] = st.slider(rotulo, minimo, maximo, inicial, passo, key=k + campo)
 
-    def texto(rotulo, campo):
-        o[campo] = st.text_input(rotulo, o[campo], key=k + campo)
+    def texto(rotulo, campo, mostrar, dica=None):
+        """Caixa que liga o texto e, abaixo, o conteúdo."""
+        marca(f"Mostrar {rotulo.lower()}", mostrar)
+        o[campo] = st.text_input(rotulo, o[campo], key=k + campo, placeholder=dica,
+                                 disabled=not o[mostrar], label_visibility="collapsed")
 
     escolha("Formato", "formato", FORMATOS)
     marca("Com fundo", "fundo")
@@ -160,15 +163,20 @@ with st.sidebar:
         faixa("Altura", "logo_altura", 30, 160, 5)
     with st.expander("Card"):
         marca("Mostrar card", "card")
-        texto("Título", "titulo")
-        texto("Subtítulo", "subtitulo")
-        marca("Mostrar soma do indicador", "mostrar_soma")
-        texto("Legenda da soma", "rotulo_soma")
+        texto("Título", "titulo", "mostrar_titulo", "Título do card")
+        texto("Subtítulo", "subtitulo", "mostrar_subtitulo", "Subtítulo do card")
+        marca("Mostrar número", "mostrar_soma")
+        escolha("Número do card", "card_valor", ["cidades", "soma"],
+                {"cidades": "Quantidade de cidades", "soma": "Soma do indicador"}.get)
+        texto("Legenda do número", "rotulo_soma", "mostrar_rotulo_soma", "Legenda do número")
     with st.expander("Gráfico por UF"):
         marca("Mostrar gráfico", "barras")
         escolha("Lado", "barras_lado", ["direita", "esquerda"])
         escolha("Medida", "barras_metrica", ["cidades", "soma"],
                 {"cidades": "Quantidade de cidades", "soma": "Soma do indicador"}.get)
+        texto("Título do gráfico", "titulo_barras", "mostrar_titulo_barras",
+              titulo_automatico_barras(o["barras_metrica"]))
+        marca("Mostrar siglas das UFs", "barras_siglas")
         marca("Rótulos de dados", "barras_rotulos")
     with st.expander("Fonte"):
         enviar("Adicionar fonte (fica só neste computador)", "fontes", FONTES)
@@ -189,6 +197,7 @@ ufs = sorted(filtro or ESTADOS)
 total = sum(v for u, v in totais.items() if not filtro or u in filtro)
 atendidas = [p for p in pontos if p.uf in ufs and p.valor >= opcoes.valor_minimo]
 svg = renderizar(atendidas, ufs, opcoes, temas[tema][modo], logo, fonte, total)
+no_grafico = sum(p.valor for p in atendidas)
 
 st.html(f'<img style="width:100%;max-height:85vh;object-fit:contain" '
         f'src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}">')
@@ -196,6 +205,13 @@ a, b, c = st.columns(3)
 a.metric("Cidades no mapa", len(atendidas))
 b.metric("UFs", len({p.uf for p in atendidas}))
 c.download_button("Baixar SVG", svg, "mapa.svg", "image/svg+xml", type="primary")
+if (opcoes.card and opcoes.barras and opcoes.mostrar_soma
+        and opcoes.card_valor != opcoes.barras_metrica):
+    st.info("O card e o gráfico estão com medidas diferentes (cidades e soma). "
+            "Para os números baterem, escolha a mesma nos dois.")
+elif opcoes.card and opcoes.mostrar_soma and opcoes.card_valor == "soma" and abs(total - no_grafico) > 1e-6:
+    st.caption("A soma do card inclui todo o indicador; cidades fora do mapa ou abaixo do valor "
+               "mínimo não entram no gráfico.")
 
 if erros:
     with st.expander(f"{len(erros)} linha(s) ignorada(s) no arquivo", expanded=True):

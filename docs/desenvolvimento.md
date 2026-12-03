@@ -75,15 +75,18 @@ docs/       imagens do README e esta página
 ## Publicação
 
 - A captura da interface deve ser feita com `MAPABR_HOME` apontando para uma pasta vazia.
-- Os usuários recebem **releases**, não o `main`. A exceção são `install.ps1` e `install.sh`, que a
-  linha de instalação baixa do `main`: mudanças neles valem na hora para novas instalações.
+- Os usuários recebem **releases**: a linha de instalação baixa o instalador anexado a elas, e nada
+  que eles executam vem do `main`. (A linha antiga, pelo `main`, ainda funciona para quem a copiou.)
 - Para publicar a versão `X.Y.Z`:
   1. atualize `__version__` em `mapabr/__init__.py` e `version` em `pyproject.toml`, e rode `uv lock`;
   2. envie para um branch `preparo/X.Y.Z` e espere o workflow `testes` passar;
-  3. leve o mesmo commit ao `main`;
-  4. `gh release create vX.Y.Z --target main --title "mapabr X.Y.Z" --notes-file <notas.md>`, com as
-     linhas de instalação da última versão e da versão específica nas notas;
-  5. `gh workflow run testes.yml -f publicada=true` testa a linha real de instalação.
+  3. `./.github/scripts/publicar.ps1 -Versao X.Y.Z -Previa` e
+     `gh workflow run testes.yml --ref preparo/X.Y.Z -f tag=vX.Y.Z-previa`;
+  4. passando, `./.github/scripts/publicar.ps1 -Versao X.Y.Z -Notas <notas.md>`, no mesmo commit, e
+     leve-o ao `main`;
+  5. `gh workflow run testes.yml -f tag=vX.Y.Z` e apague o pré-lançamento
+     (`gh release delete vX.Y.Z-previa --cleanup-tag`) e o branch.
+- Não crie releases à mão: sem os anexos, a linha de instalação da última versão deixa de funcionar.
 - O workflow usa só os executores padrão, gratuitos em repositório público.
 - O repositório é público. Tudo em `data/` fica visível e permanece no histórico, inclusive todas as
   planilhas e colunas de um Excel, mesmo as ocultas.

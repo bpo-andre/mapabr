@@ -40,8 +40,8 @@ nem `uv`.
 
 | Sistema | Abra | Cole e aperte Enter |
 |---|---|---|
-| Windows | PowerShell | `irm https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.ps1 \| iex` |
-| Mac | Terminal | `curl -LsSf https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.sh \| bash` |
+| Windows | PowerShell | `irm https://github.com/bpo-andre/mapabr/releases/latest/download/install.ps1 \| iex` |
+| Mac | Terminal | `curl -LsSf https://github.com/bpo-andre/mapabr/releases/latest/download/install.sh \| bash` |
 
 O instalador faz o resto: baixa o pacote oficial do `uv` (um programa único, que não depende de
 Python), confere se está íntegro, o `uv` baixa
@@ -89,7 +89,7 @@ vez.
 2. Copie a linha abaixo, cole na janela (botão direito do mouse) e aperte **Enter**:
 
    ```powershell
-   irm https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.ps1 | iex
+   irm https://github.com/bpo-andre/mapabr/releases/latest/download/install.ps1 | iex
    ```
 
 3. Aguarde as 4 etapas. A terceira pode demorar alguns minutos.
@@ -101,7 +101,7 @@ vez.
 2. Copie a linha abaixo, cole (**Cmd + V**) e aperte **Enter**:
 
    ```bash
-   curl -LsSf https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.sh | bash
+   curl -LsSf https://github.com/bpo-andre/mapabr/releases/latest/download/install.sh | bash
    ```
 
 3. Aguarde as 4 etapas. A terceira pode demorar alguns minutos.
@@ -113,19 +113,20 @@ vez.
 - **Quais existem?** Veja a [lista de versões](https://github.com/bpo-andre/mapabr/releases), com as
   mudanças de cada uma.
 - **Última versão:** é o que a linha de instalação normal instala, e o programa a acompanha sozinho.
-- **Uma versão específica:** use a linha abaixo, trocando o número.
+- **Uma versão específica:** na lista de versões, cada uma traz a própria linha. O formato é este,
+  trocando o número (vale da 1.0.1 em diante):
 
   ```powershell
   # Windows (PowerShell)
-  $env:MAPABR_VERSAO='1.0.0'; irm https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.ps1 | iex
+  irm https://github.com/bpo-andre/mapabr/releases/download/v1.0.1/install-fixo.ps1 | iex
   ```
 
   ```bash
   # Mac (Terminal)
-  curl -LsSf https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.sh | MAPABR_VERSAO=1.0.0 bash
+  curl -LsSf https://github.com/bpo-andre/mapabr/releases/download/v1.0.1/install-fixo.sh | bash
   ```
 
-Uma versão escolhida assim fica **fixada**: o programa não a troca sozinho, e a barra lateral avisa.
+Uma versão instalada assim fica **fixada**: o programa não a troca sozinho, e a barra lateral avisa.
 Para voltar a acompanhar a última, rode a linha de instalação normal.
 
 ### Máquina limpa ou já com Python
@@ -211,12 +212,12 @@ versão anterior é restaurada. Ao terminar, o programa abre sozinho.
 
 ```powershell
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.ps1 | iex
+irm https://github.com/bpo-andre/mapabr/releases/latest/download/install.ps1 | iex
 ```
 
 ```bash
 # Mac (Terminal)
-curl -fsSL https://raw.githubusercontent.com/bpo-andre/mapabr/main/install.sh | bash
+curl -fsSL https://github.com/bpo-andre/mapabr/releases/latest/download/install.sh | bash
 ```
 
 <p align="right"><a href="#topo">⬆️ Voltar ao topo</a></p>

@@ -21,8 +21,10 @@
     $criaveis = @('app', 'uv', 'python', 'cache' | Where-Object { -not (Test-Path (Join-Path $raiz $_)) })
     New-Item -ItemType Directory -Force $raiz, $tmp | Out-Null
     # A linha de instalacao roda na janela do usuario: guarda o que sera alterado para devolver no fim.
+    # Preenchida na publicacao do arquivo install-fixo.ps1 de cada release.
+    $versaoFixa = ''
     # Versao pedida (opcional). Vale so para esta execucao.
-    $pedida = $env:MAPABR_VERSAO
+    $pedida = if ($env:MAPABR_VERSAO) { $env:MAPABR_VERSAO } else { $versaoFixa }
     $env:MAPABR_VERSAO = $null
     $anterior = @{}
     foreach ($nome in 'Path', 'PYTHONPATH', 'PYTHONHOME', 'VIRTUAL_ENV', 'UV_PROJECT_ENVIRONMENT', 'UV_PYTHON',
@@ -89,8 +91,8 @@
         $zip = Join-Path $tmp 'mapabr.zip'
         $tag = $null
         if ($pedida) {
-            if ($pedida -notmatch '^v?(\d+\.\d+)(\.\d+)?$') { throw "Versao invalida: $pedida. Use o formato 1.0.0." }
-            $tag = 'v' + $Matches[1] + $(if ($Matches[2]) { $Matches[2] } else { '.0' })
+            if ($pedida -notmatch '^v?(\d+\.\d+)(\.\d+)?(-previa)?$') { throw "Versao invalida: $pedida. Use o formato 1.0.0." }
+            $tag = 'v' + $Matches[1] + $(if ($Matches[2]) { $Matches[2] } else { '.0' }) + $Matches[3]
         }
         if ($env:MAPABR_ZIP) { Copy-Item $env:MAPABR_ZIP $zip }
         else {

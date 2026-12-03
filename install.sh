@@ -91,10 +91,12 @@ main() {
   if [ ! -x "$raiz/uv/uv" ]; then instalar_uv "$raiz/uv"; fi
 
   echo "2 de 4: baixando o programa..."
-  local pedida="${MAPABR_VERSAO:-}" tag=""
+  # Preenchida na publicação do arquivo install-fixo.sh de cada release.
+  local versao_fixa=""
+  local pedida="${MAPABR_VERSAO:-$versao_fixa}" tag=""
   unset MAPABR_VERSAO
   if [ -n "$pedida" ]; then
-    [[ "$pedida" =~ ^v?[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "ERRO: versão inválida: $pedida. Use o formato 1.0.0."; exit 1; }
+    [[ "$pedida" =~ ^v?[0-9]+\.[0-9]+(\.[0-9]+)?(-previa)?$ ]] || { echo "ERRO: versão inválida: $pedida. Use o formato 1.0.0."; exit 1; }
     tag="v${pedida#v}"
     [[ "$tag" =~ ^v[0-9]+\.[0-9]+$ ]] && tag="$tag.0"
   fi

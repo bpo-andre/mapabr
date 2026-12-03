@@ -105,7 +105,6 @@ RS;ALPESTRE;Cidades atendidas;1
 MG;ALPINOPOLIS;Cidades atendidas;1
 MT;ALTA FLORESTA;Cidades atendidas;1
 RO;ALTA FLORESTA D OESTE;Cidades atendidas;1
-RO;ALTA FLORESTA DOESTE;Cidades atendidas;1
 SP;ALTAIR;Cidades atendidas;1
 PA;ALTAMIRA;Cidades atendidas;1
 CE;ALTANEIRA;Cidades atendidas;1
@@ -377,7 +376,6 @@ MG;BALDIM;Cidades atendidas;1
 SC;BALNEARIO ARROIO DO SILVA;Cidades atendidas;1
 SC;BALNEARIO BARRA DO SUL;Cidades atendidas;1
 SC;BALNEARIO CAMBORIU;Cidades atendidas;1
-SC;BALNEARIO DE PICARRAS;Cidades atendidas;1
 SC;BALNEARIO GAIVOTA;Cidades atendidas;1
 SC;BALNEARIO PICARRAS;Cidades atendidas;1
 RS;BALNEARIO PINHAL;Cidades atendidas;1
@@ -2075,7 +2073,6 @@ MA;JENIPAPO DOS VIEIRAS;Cidades atendidas;1
 MG;JEQUERI;Cidades atendidas;1
 AL;JEQUIA DA PRAIA;Cidades atendidas;1
 BA;JEQUIE;Cidades atendidas;1
-BA;JEQUIRICA;Cidades atendidas;1
 MG;JEQUITAI;Cidades atendidas;1
 MG;JEQUITIBA;Cidades atendidas;1
 MG;JEQUITINHONHA;Cidades atendidas;1
@@ -2492,10 +2489,8 @@ PB;MOGEIRO;Cidades atendidas;1
 SP;MOGI DAS CRUZES;Cidades atendidas;1
 SP;MOGI GUACU;Cidades atendidas;1
 SP;MOGI MIRIM;Cidades atendidas;1
-SP;MOGIMIRIM;Cidades atendidas;1
 GO;MOIPORA;Cidades atendidas;1
 SE;MOITA BONITA;Cidades atendidas;1
-SP;MOJI DAS CRUZES;Cidades atendidas;1
 PA;MOJU;Cidades atendidas;1
 PA;MOJUI DOS CAMPOS;Cidades atendidas;1
 CE;MOMBACA;Cidades atendidas;1
@@ -3534,7 +3529,6 @@ MA;SANTA INES;Cidades atendidas;1
 GO;SANTA ISABEL;Cidades atendidas;1
 SP;SANTA ISABEL;Cidades atendidas;1
 PR;SANTA ISABEL DO IVAI;Cidades atendidas;1
-PA;SANTA ISABEL DO PARA;Cidades atendidas;1
 AM;SANTA ISABEL DO RIO NEGRO;Cidades atendidas;1
 PR;SANTA IZABEL DO OESTE;Cidades atendidas;1
 PA;SANTA IZABEL DO PARA;Cidades atendidas;1
@@ -4203,7 +4197,6 @@ SE;TOBIAS BARRETO;Cidades atendidas;1
 TO;TOCANTINIA;Cidades atendidas;1
 TO;TOCANTINOPOLIS;Cidades atendidas;1
 MG;TOCANTINS;Cidades atendidas;1
-RJ;TOCOS (CAMPOS DOS GOYTACAZES);Cidades atendidas;1
 MG;TOCOS DO MOJI;Cidades atendidas;1
 MG;TOLEDO;Cidades atendidas;1
 PR;TOLEDO;Cidades atendidas;1
@@ -4223,7 +4216,6 @@ PA;TRACUATEUA;Cidades atendidas;1
 PA;TRAIRAO;Cidades atendidas;1
 CE;TRAIRI;Cidades atendidas;1
 RJ;TRAJANO DE MORAES;Cidades atendidas;1
-RJ;TRAJANO DE MORAIS;Cidades atendidas;1
 RS;TRAMANDAI;Cidades atendidas;1
 BA;TREMEDAL;Cidades atendidas;1
 SP;TREMEMBE;Cidades atendidas;1
@@ -4369,7 +4361,6 @@ GO;VARJAO;Cidades atendidas;1
 MG;VARJAO DE MINAS;Cidades atendidas;1
 CE;VARJOTA;Cidades atendidas;1
 RJ;VARRE-SAI;Cidades atendidas;1
-RJ;VARRESAI;Cidades atendidas;1
 PB;VARZEA;Cidades atendidas;1
 RN;VARZEA;Cidades atendidas;1
 CE;VARZEA ALEGRE;Cidades atendidas;1

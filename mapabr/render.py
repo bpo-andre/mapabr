@@ -199,7 +199,9 @@ def renderizar(pontos, ufs, op: Opcoes, cores: dict, logo: Path | None = None,
             direita -= bw + 32
 
     maximo = max((p.valor for p in visiveis), default=0)
-    raios = [raio(p.valor, maximo, op.escala, op.raio_min, op.raio_max, op.multiplicador) for p in visiveis]
+    # Com todos os valores iguais o tamanho não informa nada: usa o raio mínimo para não cobrir o mapa.
+    escala = "fixo" if len(visiveis) > 1 and len({p.valor for p in visiveis}) == 1 else op.escala
+    raios = [raio(p.valor, maximo, escala, op.raio_min, op.raio_max, op.multiplicador) for p in visiveis]
     folga = max(raios, default=0)
     converter = enquadrar(ufs, esquerda + folga, topo + folga,
                           max(direita - esquerda - 2 * folga, 50), max(base - topo - 2 * folga, 50))

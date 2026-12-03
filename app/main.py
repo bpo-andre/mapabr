@@ -63,6 +63,7 @@ with st.sidebar:
         st.caption("Encerrar desliga o programa neste computador. Presets salvos são mantidos.")
         st.button("Confirmar encerramento", type="primary",
                   on_click=lambda: st.session_state.update(encerrar=True))
+    baixar = st.empty()  # preenchido depois de desenhar o mapa
     st.header("Dados")
     catalogo = data.catalogo()
     origem = st.radio("Origem", ["Catálogo", "Enviar arquivo"], horizontal=True)
@@ -93,10 +94,10 @@ with st.sidebar:
     tabela = tabelas[planilha]
     onde = f"planilha '{planilha}', " if planilha else ""
     st.caption(f"Cabeçalho encontrado: {onde}linha {tabela.linha_cabecalho}.")
-linhas, erros = tabela.linhas, tabela.erros
+linhas = tabela.linhas
 if not linhas:
     st.error("Não há linhas válidas abaixo do cabeçalho.")
-    for erro in erros[:20]:
+    for erro in tabela.erros[:20]:
         st.warning(erro)
     st.stop()
 
@@ -195,22 +196,8 @@ ufs = sorted(filtro or ESTADOS)
 total = sum(v for u, v in totais.items() if not filtro or u in filtro)
 atendidas = [p for p in pontos if p.uf in ufs and p.valor >= opcoes.valor_minimo]
 svg = renderizar(atendidas, ufs, opcoes, temas[tema][modo], logo, fonte, total)
-no_grafico = sum(p.valor for p in atendidas)
 
-st.html(f'<img style="width:100%;max-height:85vh;object-fit:contain" '
+# a área principal mostra somente o mapa
+st.html(f'<img style="width:100%;max-height:90vh;object-fit:contain" '
         f'src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}">')
-a, b, c = st.columns(3)
-a.metric("Cidades no mapa", len(atendidas))
-b.metric("UFs", len({p.uf for p in atendidas}))
-c.download_button("Baixar SVG", svg, "mapa.svg", "image/svg+xml", type="primary")
-if (opcoes.card and opcoes.barras and opcoes.mostrar_soma
-        and opcoes.card_valor != opcoes.barras_metrica):
-    st.info("O card e o gráfico estão com medidas diferentes (cidades e soma). "
-            "Para os números baterem, escolha a mesma nos dois.")
-elif opcoes.card and opcoes.mostrar_soma and opcoes.card_valor == "soma" and abs(total - no_grafico) > 1e-6:
-    st.caption("A soma do card inclui todo o indicador; cidades fora do mapa ou abaixo do valor "
-               "mínimo não entram no gráfico.")
-
-if erros:
-    with st.expander(f"{len(erros)} linha(s) ignorada(s) no arquivo", expanded=True):
-        st.text("\n".join(erros[:200]))
+baixar.download_button("Baixar SVG", svg, "mapa.svg", "image/svg+xml", type="primary", width="stretch")

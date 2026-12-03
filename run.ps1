@@ -17,6 +17,25 @@ if (Test-Path (Join-Path $app '.instalado')) {
     $env:UV_PYTHON_PREFERENCE = 'only-managed'
     $env:UV_PYTHON_INSTALL_BIN = '0'
     $env:UV_PYTHON_INSTALL_REGISTRY = '0'
+
+    # Ajusta o que instalacoes anteriores deixaram. Nenhuma falha aqui impede a abertura.
+    try {
+        Get-ChildItem ([IO.Path]::GetTempPath()) -Directory -Filter 'mapabr-*' -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^mapabr-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' -and $_.LastWriteTime -lt (Get-Date).AddHours(-1) } |
+            Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+        Remove-Item (Join-Path $raiz 'uv\uvx.exe'), (Join-Path $raiz 'uv\uvw.exe') -Force -ErrorAction SilentlyContinue
+        $mesa = if ($env:MAPABR_DESKTOP) { $env:MAPABR_DESKTOP } else { [Environment]::GetFolderPath('Desktop') }
+        $lnk = Join-Path $mesa 'Mapas Brasil.lnk'
+        if (Test-Path $lnk) {
+            $atalho = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+            if ($atalho.Arguments -like "*$app\run.ps1*" -and $atalho.Arguments -match 'ExecutionPolicy\s+Bypass') {
+                $atalho.Arguments = $atalho.Arguments -replace 'ExecutionPolicy\s+Bypass', 'ExecutionPolicy RemoteSigned'
+                $atalho.Save()
+                $uv = Join-Path $raiz 'uv\uv.exe'
+                if (Test-Path $uv) { & $uv cache prune }
+            }
+        }
+    } catch { Write-Host 'Aviso: a limpeza de versoes anteriores nao foi concluida.' }
 }
 
 if (Test-Path (Join-Path $app '.instalado')) {
@@ -28,7 +47,7 @@ if (Test-Path (Join-Path $app '.instalado')) {
             Write-Host 'Nova versao encontrada, atualizando...'
             $env:MAPABR_DIR = Split-Path $app
             $env:MAPABR_SEM_ABRIR = '1'
-            Invoke-Expression (Get-Content (Join-Path $app 'install.ps1') -Raw)
+            & (Join-Path $app 'install.ps1')
         }
     } catch { Write-Host 'Nao foi possivel atualizar. Abrindo a versao instalada.' }
 }

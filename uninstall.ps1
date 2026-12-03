@@ -44,6 +44,9 @@
         # Sai da pasta que sera apagada; a pasta atual do usuario e devolvida no fim.
         Push-Location ([IO.Path]::GetTempPath())
         $saiu = $true
+        Get-ChildItem ([IO.Path]::GetTempPath()) -Directory -Filter 'mapabr-*' -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^mapabr-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' } |
+            Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
         $atalho = Join-Path $desktop 'Mapas Brasil.lnk'
         if (Test-Path $atalho) {
             $alvo = (New-Object -ComObject WScript.Shell).CreateShortcut($atalho).Arguments
